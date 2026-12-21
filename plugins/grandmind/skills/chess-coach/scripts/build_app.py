@@ -262,7 +262,7 @@ def narrative(S, P, B, M, name):
               "Winning chances and accuracy use the same formula as Lichess; a blunder is a move that drops your winning chances by 20 points or more. "
               "Practice progress is saved in this browser only."))
 
-CREDIT = "Made with GrandMind, a free chess coach for Claude: github.com/arunprabusiva/chess-coach-skill"
+CREDIT = "Made with GrandMind, a free chess coach for Claude: github.com/arunprabusiva/grandmind"
 
 def data_part(S, P, B, M):
     cat = S["category"]

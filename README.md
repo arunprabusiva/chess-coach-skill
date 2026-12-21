@@ -93,7 +93,7 @@ I ([arunprabusiva](https://www.chess.com/member/arunprabusiva)) ran it on my own
 - ¹ **AI coach apps:** Chessy, Knightly, Chessigma and similar. Coach chat is on paid tiers; Knightly analyses up to 1,000 games.
 - ² **Claude chess tools:** BetterChess (sign-in, analysis on its servers, free daily budget or $5.99/mo), ChessAgine MCP, chess-coach MCP (last N games, blunder types), chess-postmortem skills (one game).
 
-Prices and features change. If something here is wrong, please [open an issue](https://github.com/arunprabusiva/chess-coach-skill/issues).
+Prices and features change. If something here is wrong, please [open an issue](https://github.com/arunprabusiva/grandmind/issues).
 </details>
 
 ### Where GrandMind is ahead
@@ -125,11 +125,11 @@ Some self-hosted open-source trainers also turn your games into spaced-repetitio
 
 ### Claude Code (plugin)
 ```
-/plugin install grandmind --marketplace arunprabusiva/chess-coach-skill
+/plugin install grandmind --marketplace arunprabusiva/grandmind
 ```
 On older versions of Claude Code, add the marketplace first:
 ```
-/plugin marketplace add arunprabusiva/chess-coach-skill
+/plugin marketplace add arunprabusiva/grandmind
 /plugin install grandmind@grandmind
 ```
 Then ask in plain words, or type `/grandmind:chess-coach`. You need Python 3 and Stockfish (`brew install stockfish`, `sudo apt install stockfish`, or [stockfishchess.org](https://stockfishchess.org)).
@@ -146,8 +146,8 @@ Notes:
 
 ### Claude Code (skill only, without the plugin)
 ```bash
-git clone https://github.com/arunprabusiva/chess-coach-skill
-cp -r chess-coach-skill/plugins/grandmind/skills/chess-coach ~/.claude/skills/
+git clone https://github.com/arunprabusiva/grandmind
+cp -r grandmind/plugins/grandmind/skills/chess-coach ~/.claude/skills/
 ```
 Then ask in plain words, or type `/chess-coach`.
 

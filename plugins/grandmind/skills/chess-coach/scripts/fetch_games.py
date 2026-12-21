@@ -10,7 +10,7 @@ see references/getting-games.md for the browser and manual routes.
 """
 import argparse, json, sys, time, urllib.request, urllib.error
 
-UA = {"User-Agent": "chess-coach-skill/1.0 (personal game analysis)"}
+UA = {"User-Agent": "grandmind/1.0 (personal game analysis; +https://github.com/arunprabusiva/grandmind)"}
 
 def get(url, accept=None, tries=3):
     hdr = dict(UA)

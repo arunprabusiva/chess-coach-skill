@@ -6,8 +6,8 @@
     "name": "Arunprabu Sivapprakasam",
     "url": "https://github.com/arunprabusiva"
   },
-  "homepage": "https://github.com/arunprabusiva/chess-coach-skill",
-  "repository": "https://github.com/arunprabusiva/chess-coach-skill",
+  "homepage": "https://github.com/arunprabusiva/grandmind",
+  "repository": "https://github.com/arunprabusiva/grandmind",
   "license": "MIT",
   "keywords": ["chess", "coach", "stockfish", "chess.com", "lichess", "puzzles", "training", "game review"]
 }

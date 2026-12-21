@@ -21,13 +21,13 @@ Most chess sites review one game at a time, or cap you at a few dozen or a thous
 In Claude Code, run:
 
 ```
-/plugin install grandmind --marketplace arunprabusiva/chess-coach-skill
+/plugin install grandmind --marketplace arunprabusiva/grandmind
 ```
 
 On older versions of Claude Code, add the marketplace first, then install:
 
 ```
-/plugin marketplace add arunprabusiva/chess-coach-skill
+/plugin marketplace add arunprabusiva/grandmind
 /plugin install grandmind@grandmind
 ```
 
@@ -56,4 +56,4 @@ Python 3 and a Claude environment that can run code (Claude apps with code execu
 
 ## License
 
-MIT. See `LICENSE`. Source and screenshots: https://github.com/arunprabusiva/chess-coach-skill
+MIT. See `LICENSE`. Source and screenshots: https://github.com/arunprabusiva/grandmind
