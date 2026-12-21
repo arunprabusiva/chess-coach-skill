@@ -4,6 +4,10 @@
 
 GrandMind is a free personal chess coach for Claude. Give Claude your chess.com or Lichess username (or a PGN file of your games) and it builds you a coaching app from your own games, then keeps coaching you.
 
+## Why GrandMind
+
+Most chess sites review one game at a time, or cap you at a few dozen or a thousand games. GrandMind analyses your whole history. It also brings back the puzzles you miss until you've learned them (spaced repetition), and it shows which tactics you walk into and which you miss. You can ask it questions in the Claude you already use. It's free and open source, and needs no account.
+
 ## What you get
 
 - **Diagnose.** Stockfish checks every move of your games. You get your strengths and weaknesses with numbers behind them, and a profile of your tactical blind spots: the forks, pins, loose pieces and mates you walk into or miss.

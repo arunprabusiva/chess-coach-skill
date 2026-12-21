@@ -8,6 +8,8 @@ Most chess tools give you a **report**. This one runs the **coaching loop**: it 
 
 Give Claude your chess.com or Lichess username. It runs **Stockfish** over every move of your history and builds you a personal coach, then keeps coaching.
 
+> **Why GrandMind?** Your whole history, not one game a day · Puzzles from your own games that come back until you've learned them · Knows which tactics you walk into and which you miss · A coach you can ask, inside the Claude you already use · Free, open source, no account. [See how it compares →](#how-it-compares)
+
 ![Overview of the coach app](docs/overview.jpg)
 
 **Contents:** [Why it's different](#why-its-different) · [See it on real games](#see-it-on-real-games) · [How it compares](#how-it-compares) · [Quick start](#quick-start) · [Install](#install) · [How to use it](#how-to-use-it) · [Using the app](#using-the-app) · [Troubleshooting](#troubleshooting) · [FAQ](#faq) · [How it works](#how-it-works)
@@ -63,17 +65,39 @@ I ([arunprabusiva](https://www.chess.com/member/arunprabusiva)) ran it on my own
 
 ## How it compares
 
-There are good tools out there, and this skill builds on ideas from several of them.
+**The short version:** the big sites review *a game*. GrandMind coaches *you*, from every game you've played, and makes sure the lessons stick.
 
-| | Cost | What it does well | What this skill adds |
-|---|---|---|---|
-| **chess.com Insights** | Diamond membership | Polished stats across your games, built into chess.com | Free; puzzles from your own positions with spaced repetition; lessons explained in words; a coach you can ask |
-| **Aimchess** | Free plan: 3 reports of 40 games; $7.99/mo for 1,000 games | Personalized lessons and adaptive puzzles from your games | Your whole history at no cost; tactical blind-spot profile; monthly habit scorecard; custom drills on request |
-| **Lichess** (Insights, "Learn from your mistakes") | Free | Excellent free per-game analysis and stats | A coaching loop across *all* your games: diagnosis, plan, daily training and progress tracking |
-| **Other Claude chess skills** (e.g. game postmortems, position analysers) | Free | Deep analysis of a single game or position | Your whole history, tactic profiling, a training app and progress over time |
-| **Open-source trainers** (puzzles from your games, spaced repetition) | Free | Self-hosted drills | No setup beyond asking Claude, plus diagnosis, lessons, plan, progress and conversation in one place |
+| | **GrandMind** | chess.com | Lichess | Aimchess | AI coach apps¹ | Other Claude chess tools² |
+|---|---|---|---|---|---|---|
+| **Cost** | **Free, open source** (uses your Claude plan) | Free: 1 full Game Review a day. Unlimited reviews, coach explanations and Insights need a paid plan | Free, unlimited | Free: 3 reports of 40 games. Premium $7.99/mo | About $8–13/mo for the full app | Free, or up to $5.99/mo |
+| **Games analysed** | **Your whole history** (1,935 games in the example) | One game at a time; Insights across games | One game at a time; Insights across games | Up to your last 1,000 (Premium) | Up to 1,000 (Knightly) | One game, or your last N games |
+| **Puzzles from your own games** | ✅ every legal move pre-scored | ◐ "Retry" inside a game review | ✅ "Learn from your mistakes", per game | ✅ | ✅ | — |
+| **Missed puzzles come back until learned (spaced repetition)** | ✅ after 1, 2, 4, 8, 16, 32 days | — | — (a long-requested feature) | — | — | — |
+| **Which tactics you walk into vs. miss** | ✅ forks, pins, skewers, discovered attacks, loose pieces, mates | — | — | ◐ skill scores | ◐ recurring mistakes | ◐ blunder types |
+| **Lessons on your costliest mistakes, in plain words** | ✅ grounded in engine lines | ✅ coach explanations (paid for unlimited) | — | ✅ | ✅ | ✅ |
+| **Ask your coach questions** | ✅ in the Claude you already use | — | — | — | ✅ (paid tiers) | ✅ |
+| **Custom drills on request** (*"forks I missed in the Caro-Kann"*) | ✅ | — | — | ◐ preset trainers | — | — |
+| **Progress over time** | ✅ monthly habit scorecard + coach's note | ✅ Insights | ✅ Insights | ✅ | ✅ | — |
+| **Account / where your data goes** | **No account.** Runs in your own Claude workspace | Your chess.com account | Your Lichess account | Account; links your chess accounts | Account in the app | Some need sign-in and analyse on their servers |
 
-What makes this one different isn't any single feature. It's the full loop (**diagnose → train → re-measure → talk**) running in the AI assistant you already use, with every claim tied to engine numbers from *your* games.
+✅ yes · ◐ partly · — not offered or not listed on the product's own pages.
+¹ Chessy, Knightly, Chessigma and similar 2026 apps. ² BetterChess, ChessAgine MCP, chess-coach MCP, chess-postmortem skills.
+Checked against each product's own pages on 21 Dec 2026. Prices and features change; if something here is wrong, please [open an issue](https://github.com/arunprabusiva/chess-coach-skill/issues).
+
+### Where GrandMind is ahead
+1. **Your whole history, not a sample.** Others cap you at one review a day, 40 games a report, or your last 1,000 games. GrandMind analyses everything, then only new games on each refresh.
+2. **Training that remembers.** Puzzles you miss come back tomorrow and keep coming back until they stick. Lichess players keep asking for it, and none of the big sites list it for your own positions.
+3. **It knows *which* tactic beats you.** Not just "you blundered 2.2 times a game", but "your loose pieces get taken 823 times; you walk into forks 322 times; you missed 158 mates".
+4. **A coach you can talk to, with no extra subscription.** Ask why you lose with Black, or for a drill on one opening. Claude answers from your numbers.
+5. **Yours.** No account, no ads, MIT-licensed. Your coach is one HTML file you keep.
+
+### Where others are ahead (honestly)
+- **Instant review.** chess.com and Lichess review a game seconds after you play it. GrandMind is a coach you refresh every week or two.
+- **Expert-made courses.** Aimchess and Chessable have lessons and courses by grandmasters and coaches. GrandMind teaches only from your own games.
+- **Native apps.** The paid apps sync across your devices. GrandMind's coach is a web page; it works on a phone, but progress is saved per browser.
+- **Setup.** GrandMind needs Claude with code execution, and the first analysis of a long history takes a while.
+
+Some self-hosted open-source trainers also turn your games into spaced-repetition drills. GrandMind's difference there is no setup beyond asking Claude, plus diagnosis, lessons, progress and conversation in one place.
 
 ---
 
