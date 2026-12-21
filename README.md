@@ -67,22 +67,34 @@ I ([arunprabusiva](https://www.chess.com/member/arunprabusiva)) ran it on my own
 
 **The short version:** the big sites review *a game*. GrandMind coaches *you*, from every game you've played, and makes sure the lessons stick.
 
-| | **GrandMind** | chess.com | Lichess | Aimchess | AI coach apps¹ | Other Claude chess tools² |
-|---|---|---|---|---|---|---|
-| **Cost** | **Free, open source** (uses your Claude plan) | Free: 1 full Game Review a day. Unlimited reviews, coach explanations and Insights need a paid plan | Free, unlimited | Free: 3 reports of 40 games. Premium $7.99/mo | About $8–13/mo for the full app | Free, or up to $5.99/mo |
-| **Games analysed** | **Your whole history** (1,935 games in the example) | One game at a time; Insights across games | One game at a time; Insights across games | Up to your last 1,000 (Premium) | Up to 1,000 (Knightly) | One game, or your last N games |
-| **Puzzles from your own games** | ✅ every legal move pre-scored | ◐ "Retry" inside a game review | ✅ "Learn from your mistakes", per game | ✅ | ✅ | — |
-| **Missed puzzles come back until learned (spaced repetition)** | ✅ after 1, 2, 4, 8, 16, 32 days | — | — (a long-requested feature) | — | — | — |
-| **Which tactics you walk into vs. miss** | ✅ forks, pins, skewers, discovered attacks, loose pieces, mates | — | — | ◐ skill scores | ◐ recurring mistakes | ◐ blunder types |
-| **Lessons on your costliest mistakes, in plain words** | ✅ grounded in engine lines | ✅ coach explanations (paid for unlimited) | — | ✅ | ✅ | ✅ |
-| **Ask your coach questions** | ✅ in the Claude you already use | — | — | — | ✅ (paid tiers) | ✅ |
-| **Custom drills on request** (*"forks I missed in the Caro-Kann"*) | ✅ | — | — | ◐ preset trainers | — | — |
-| **Progress over time** | ✅ monthly habit scorecard + coach's note | ✅ Insights | ✅ Insights | ✅ | ✅ | — |
-| **Account / where your data goes** | **No account.** Runs in your own Claude workspace | Your chess.com account | Your Lichess account | Account; links your chess accounts | Account in the app | Some need sign-in and analyse on their servers |
+| | **GrandMind** | chess.com | Lichess | Aimchess | AI coach apps¹ | Claude chess tools² |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| **Cost** | **Free** | 1 review/day free | Free | Free tier, $7.99/mo | ~$8–13/mo | Free–$5.99/mo |
+| **Games analysed** | **All of them** | 1 at a time | 1 at a time | Last 1,000 | Up to 1,000 | 1, or last N |
+| **Puzzles from your games** | ✅ | 🟡 per game | 🟡 per game | ✅ | ✅ | — |
+| **Missed puzzles come back** (spaced repetition) | ✅ | — | — | — | — | — |
+| **Which tactics you walk into vs. miss** | ✅ | — | — | 🟡 | 🟡 | 🟡 |
+| **Mistakes explained in plain words** | ✅ | 🟡 paid | — | ✅ | ✅ | ✅ |
+| **Ask your coach anything** | ✅ | — | — | — | 🟡 paid | ✅ |
+| **Custom drills on request** | ✅ | — | — | 🟡 | — | — |
+| **Progress over time** | ✅ | ✅ | ✅ | ✅ | ✅ | — |
+| **No account needed** | ✅ | — | — | — | — | 🟡 |
+| **Open source** | ✅ | — | ✅ | — | — | 🟡 |
 
-✅ yes · ◐ partly · — not offered or not listed on the product's own pages.
-¹ Chessy, Knightly, Chessigma and similar 2026 apps. ² BetterChess, ChessAgine MCP, chess-coach MCP, chess-postmortem skills.
-Checked against each product's own pages on 21 Dec 2026. Prices and features change; if something here is wrong, please [open an issue](https://github.com/arunprabusiva/chess-coach-skill/issues).
+✅ yes · 🟡 partly · — not offered, or not listed on the product's own pages
+
+<details>
+<summary><b>Notes on the table</b> (checked against each product's own pages on 21 Dec 2026)</summary>
+
+- **GrandMind** is free and open source; it runs on your existing Claude plan. The example coach analyses 1,935 games.
+- **chess.com:** free members get one full Game Review a day. Unlimited reviews, unlimited move explanations and Insights need a paid plan. "Retry" lets you replay mistakes inside one game's review.
+- **Lichess:** everything is free and unlimited. "Learn from your mistakes" turns one game at a time into puzzles. Spaced repetition on them is a popular feature request.
+- **Aimchess:** the free plan gives 3 reports of 40 games. Premium ($7.99/mo on the web) covers your last 1,000 games, with personalised lessons, skill statistics and preset trainers.
+- ¹ **AI coach apps:** Chessy, Knightly, Chessigma and similar. Coach chat is on paid tiers; Knightly analyses up to 1,000 games.
+- ² **Claude chess tools:** BetterChess (sign-in, analysis on its servers, free daily budget or $5.99/mo), ChessAgine MCP, chess-coach MCP (last N games, blunder types), chess-postmortem skills (one game).
+
+Prices and features change. If something here is wrong, please [open an issue](https://github.com/arunprabusiva/chess-coach-skill/issues).
+</details>
 
 ### Where GrandMind is ahead
 1. **Your whole history, not a sample.** Others cap you at one review a day, 40 games a report, or your last 1,000 games. GrandMind analyses everything, then only new games on each refresh.
