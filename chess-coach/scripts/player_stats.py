@@ -5,7 +5,8 @@ Usage: python player_stats.py --out work/
 """
 import argparse, collections, datetime, os, statistics as st
 import chess
-from lib import load, dump, load_evals, gdt, acc, BLUNDER
+from lib import load, dump, load_evals, gdt, acc, BLUNDER, wp
+from motifs import motifs_of_move, LABEL
 from rows import build_rows
 
 def main(out):
@@ -31,8 +32,9 @@ def main(out):
         skip = min(20, len(el) // 20)   # ignore early provisional ratings for peak/low
         rng = range(skip, len(el)) if len(el) - skip >= 2 else range(len(el))
         pk = max(rng, key=lambda k: (el[k], k)); lo = min(rng, key=lambda k: el[k])
-        S["rating"] = [[G[i]["date"].replace(".", "-"), G[i]["me_elo"]] for i in rated]
-        S["now"] = el[-1]; S["peak"] = [el[pk], G[rated[pk]]["date"], pk]; S["low"] = [el[lo], G[rated[lo]]["date"], lo]
+        s0 = rng.start   # the chart also starts after the provisional games
+        S["rating"] = [[G[i]["date"].replace(".", "-"), G[i]["me_elo"]] for i in rated[s0:]]
+        S["now"] = el[-1]; S["peak"] = [el[pk], G[rated[pk]]["date"], pk - s0]; S["low"] = [el[lo], G[rated[lo]]["date"], lo - s0]
     S["rec"] = dict(all=rec(catg), white=rec([i for i in catg if G[i]["white"]]), black=rec([i for i in catg if not G[i]["white"]]))
     S["ends"] = {r: dict(collections.Counter(G[i]["end"] for i in catg if G[i]["result"] == r)) for r in "WL"}
 
@@ -82,6 +84,59 @@ def main(out):
         elif r["before"] - r["prev"] >= 15: bt["missed"] += 1
         else: bt["other"] += 1
     S["btypes"] = {k: 100 * v / max(1, len(bl)) for k, v in bt.items()}
+
+    # tactical blind spots: what the opponent's refutation of each blunder used, and what the player missed
+    allowed, missed = collections.Counter(), collections.Counter()
+    free_by_game = collections.Counter(); E_ = E
+    for r in rows:
+        g = G[r["gi"]]; sgn = 1 if g["white"] else -1; ev = E_[r["gi"]]["ev"]
+        if r["drop"] >= BLUNDER and r["reply"]:
+            b = chess.Board(r["fen"]); b.push(chess.Move.from_uci(r["mv"]))
+            t = motifs_of_move(b, chess.Move.from_uci(r["reply"])) if chess.Move.from_uci(r["reply"]) in b.legal_moves else set()
+            if ev[r["ply"] + 1] * sgn <= -9000 and not t & {"backrank", "smothered", "mate"}: t.add("mate")
+            for x in t: allowed[x] += 1
+            if "free" in t: free_by_game[r["gi"]] += 1
+            r["allowed"] = sorted(t)
+        gift = r["before"] - r["prev"]
+        mate_chance = ev[r["ply"]] * sgn >= 9990 and ev[r["ply"] + 1] * sgn < 9000
+        if ((gift >= 20 and r["before"] >= 60) or mate_chance) and r["drop"] >= 15 and r["best"]:
+            b = chess.Board(r["fen"]); m = chess.Move.from_uci(r["best"])
+            t = motifs_of_move(b, m) if m in b.legal_moves else set()
+            if mate_chance and not t & {"backrank", "smothered", "mate"}: t.add("mate")
+            for x in t: missed[x] += 1
+    S["blindspots"] = dict(allowed={k: v for k, v in allowed.most_common()}, missed={k: v for k, v in missed.most_common()},
+                           per100=100 / len(an), labels=LABEL)
+
+    # monthly habit scorecard
+    bym = collections.defaultdict(list)
+    for i in an: bym[G[i]["date"][:7]].append(i)
+    gifts_by = collections.defaultdict(lambda: [0, 0])
+    for r in gifts:
+        k = G[r["gi"]]["date"][:7]; gifts_by[k][0] += 1; gifts_by[k][1] += r["drop"] < 15
+    months = []
+    for m, l in sorted(bym.items()):
+        if len(l) < 15: continue
+        rated_m = [G[i]["me_elo"] for i in l if G[i]["me_elo"]]
+        gb = gifts_by[m]
+        months.append(dict(m=m.replace(".", "-"), n=len(l), bl=round(st.mean(GS[i]["bl"] for i in l), 2),
+                           free=round(sum(free_by_game[i] for i in l) / len(l), 2),
+                           punish=round(100 * gb[1] / gb[0], 1) if gb[0] >= 10 else None,
+                           acc=round(st.mean(GS[i]["acc"] for i in l), 1), elo=rated_m[-1] if rated_m else None,
+                           score=round(score(l), 1)))
+    S["months"] = months
+
+    # check-in: last 30 days against the 90 days before
+    last = gdt(G[max(an)]) if an else None
+    def window(d0, d1):
+        l = [i for i in an if d0 < (last - gdt(G[i])).days <= d1]
+        if not l: return None
+        gw = [r for r in gifts if r["gi"] in set(l)]
+        rated_w = [G[i]["me_elo"] for i in sorted(l, key=lambda i: gdt(G[i])) if G[i]["me_elo"]]
+        return dict(n=len(l), bl=st.mean(GS[i]["bl"] for i in l), free=sum(free_by_game[i] for i in l) / len(l),
+                    punish=100 * sum(r["drop"] < 15 for r in gw) / len(gw) if len(gw) >= 5 else None,
+                    acc=st.mean(GS[i]["acc"] for i in l), score=score(l), elo_end=rated_w[-1] if rated_w else None,
+                    first=G[min(l, key=lambda i: gdt(G[i]))]["date"], lastd=G[max(l, key=lambda i: gdt(G[i]))]["date"])
+    S["checkin"] = dict(recent=window(-1, 30), before=window(30, 120))
     S["loss_after_bl"] = 100 * sum(1 for i in an if G[i]["result"] == "L" and GS[i]["bl"] > 0) / max(1, sum(G[i]["result"] == "L" for i in an))
 
     # tilt

@@ -6,7 +6,7 @@ from lib import wp, acc, phase, BLUNDER, MISTAKE
 def build_rows(meta, E):
     G = meta["games"]; rows = []; gstats = {}
     for i, g in enumerate(G):
-        if i not in E:
+        if i not in E or not g.get("analyse", True):
             continue
         d = E[i]; mw = g["white"]; ev = d["ev"]; b = chess.Board()
         gs = dict(accs=[], bl=0, mi=0, maxwp=50.0, minwp=50.0, first_bl=None)

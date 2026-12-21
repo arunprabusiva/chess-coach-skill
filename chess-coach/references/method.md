@@ -40,6 +40,7 @@ Weaknesses are ranked by severity and up to 6 are shown:
 - an opening scoring at most 42% over at least 15 games;
 - conversion under 70%;
 - tilt after two losses;
+- a tactical blind spot: the tactic most often missed (not counting loose pieces), seen at least 15 times;
 - a time-of-day gap of at least 6 points.
 
 The top weakness sets the headline. The three habits come from the top weaknesses, and the Friday plan uses the worst openings with an advice line from `REMEDY_WHITE` / `REMEDY_BLACK`.
@@ -60,3 +61,32 @@ Labelled picks: most accurate long game, biggest comeback, mating attack, a rece
 - `brill`: the same, plus a piece worth 3 or more was left where it can be taken profitably;
 - `punish`: the player immediately exploited an opponent blunder of 20 or more points;
 - `mate`, `mistake`, `blunder` notes include the better move, which the app shows as a green arrow.
+
+## Tactical blind spots (`motifs.py`, `player_stats.py`)
+For every blunder, the opponent's best reply is checked for the tactic it uses. For every missed chance (an opponent blunder or a forced mate that the player didn't take), the engine's best move is checked the same way.
+
+| motif | detected when |
+|---|---|
+| Loose pieces taken (`free`) | a piece (not a pawn) is captured with no defender, or by something worth less |
+| Fork | the moved piece then attacks two worthwhile targets (the king, a more valuable piece, or an undefended piece), and it can't be taken for profit |
+| Pin | an enemy piece becomes absolutely pinned to its king by the moved piece |
+| Skewer | a bishop, rook or queen hits the king or queen with a valuable piece behind it on the same line |
+| Discovered attack | moving a piece uncovers another of our sliders onto a worthwhile target |
+| Back-rank / smothered / other mates | mating move patterns; mates also come from the engine's mate scores |
+
+These are heuristics over a single move. Puzzles look at the first five plies of the engine line, so a check followed by a fork is still caught. Counts are shown per 100 analysed games.
+
+## Monthly scorecard and check-in
+- **Months:** any month with at least 15 analysed games. Each shows blunders per game, loose pieces given away per game, % of opponent blunders punished (a reply that didn't drop 15+ points), mean accuracy, and the rating at month end.
+- **Check-in:** the last 30 days before the latest game, compared with the 90 days before that.
+
+## Lessons (`lessons.py`)
+- One recent example for each of the 3 tactics the player most often walks into, and the 2 they most often miss.
+- The position must still have been playable (35–85% before the blunder, or ≥70% after the opponent's mistake).
+- Each lesson stores the move played, the best move and its line, and the refutation line, all at depth 16. Claude's explanation must stay within those facts.
+
+## Spaced repetition (app)
+- Today's 10 puts puzzles that are due first (lowest box first), then fresh ones, mixed across themes.
+- A puzzle solved on the first try, without the hint, moves up a box: it comes back after 2, 4, 8, 16, then 32 days.
+- Any miss, hint or "show answer" sends it back to box 0, so it returns tomorrow.
+- Each puzzle is graded once per day. A streak is consecutive days with at least one puzzle done.

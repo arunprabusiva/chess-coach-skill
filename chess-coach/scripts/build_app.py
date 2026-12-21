@@ -9,6 +9,7 @@ Usage: python build_app.py --out work/ [--name "Arun"] [--regen] [--template ../
 """
 import argparse, datetime, json, os, re
 from lib import load, fmtdate
+from motifs import LABEL as MOTIF_LABEL, SINGULAR
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -43,6 +44,29 @@ HOURS = {"morning": "Morning (6 am–12 pm)", "afternoon": "Afternoon (12–6 pm
 
 def mmss(sec):
     sec = int(sec); return f"{sec // 60}:{sec % 60:02d}"
+
+def default_note(S):
+    c = S.get("checkin") or {}; r, b = c.get("recent"), c.get("before")
+    if not r:
+        return dict(title="Coach's note", text="")
+    head = f"Coach's note · {fmtdate(r['lastd'])}"
+    if not b:
+        return dict(title=head, text=f"In your last {r['n']} games you averaged {r['bl']:.1f} blunders a game. Start with Today's 10 and the Blunder check set.")
+    parts = [f"Over the last 30 days ({r['n']} games) you averaged {r['bl']:.2f} blunders a game"]
+    d = r["bl"] - b["bl"]
+    parts[0] += (f", down from {b['bl']:.2f} in the three months before. Good progress." if d <= -0.1 else
+                 f", up from {b['bl']:.2f} in the three months before." if d >= 0.1 else f", about the same as the three months before ({b['bl']:.2f}).")
+    good, bad = [], []
+    if r["free"] - b["free"] <= -0.03: good.append(f"you gave away fewer loose pieces ({r['free']:.2f} a game, down from {b['free']:.2f})")
+    elif r["free"] - b["free"] >= 0.03: bad.append(f"you gave away more loose pieces ({r['free']:.2f} a game, up from {b['free']:.2f})")
+    if r.get("punish") is not None and b.get("punish") is not None:
+        if r["punish"] - b["punish"] >= 3: good.append(f"you punished more of their mistakes ({r['punish']:.0f}%, up from {b['punish']:.0f}%)")
+        elif r["punish"] - b["punish"] <= -1.5: bad.append(f"you punished fewer of their mistakes ({r['punish']:.0f}%, down from {b['punish']:.0f}%)")
+    if good: parts.append("On the plus side, " + " and ".join(good) + ".")
+    if bad: parts.append(("But " if good else "") + " and ".join(bad) + ".")
+    focus = "the Punish the blunder set" if any("punished" in x for x in bad) else "the Blunder check set"
+    parts.append(f"This week's focus: Today's 10 every day, plus {focus}.")
+    return dict(title=head, text=" ".join(parts))
 
 def narrative(S, P, B, M, name):
     cat = S["category"]; G_n = S["n_cat"]; W = S["rec"]["all"]["W"]; ends = S["ends"]; base = S["base"]
@@ -133,6 +157,12 @@ def narrative(S, P, B, M, name):
     if tilt["after_2loss"][0] >= 40 and tilt["after_2loss"][1] <= tilt["overall"] - 6:
         wk.append((25, dict(id="tilt", k=f"{tilt['after_2loss'][1]:.0f}%", kl=f"your score after two losses in a row, against {tilt['overall']:.0f}% overall", t="Losing streaks snowball",
                    b="After two losses in a row your results drop. Take a break: a walk or a few puzzles before the next rated game.", head="Losing streaks are what's holding you back.")))
+    bs = S.get("blindspots", {})
+    miss_top = next(((k, v) for k, v in bs.get("missed", {}).items() if k not in ("free", "promotion")), None)
+    if miss_top and miss_top[1] >= 15:
+        k, v = miss_top; lab = "Checkmates" if k == "mate" else MOTIF_LABEL[k]
+        wk.append((28 + min(10, v / 20), dict(id="blind", k=str(v), kl=f"times {SINGULAR[k]} was there for you and you missed it",
+                   t=f"Blind spot: {lab.lower()}", b=f"Of all the tactics you miss, {lab.lower()} cost you the most. The '{lab}' filter in Practice drills exactly these.", head=None)))
     if S["tz_known"]:
         hs = {k: v for k, v in H.items() if v[0] >= 80}
         if len(hs) >= 2:
@@ -178,8 +208,11 @@ def narrative(S, P, B, M, name):
         fri = "Pick the opening you play most and learn its first 8 moves and main plans properly. Then solve the Opening alarm set."
     hours_w = next((w for w in weak if w["id"] == "hours"), None)
     sat = "Solve the Endgame set" + (f", then play one rated game in the {hours_w['best']}, your strongest time of day." if hours_w else ", then play out one won endgame against the computer until you can win it every time.")
-    week = [dict(day="Monday", t="Blunder check", m="20 minutes", b="Solve the Blunder check set. Before each move, ask what their last move attacks and whether every one of your pieces is defended.", theme="safety"),
-            dict(day="Tuesday", t="Punish the blunder", m="20 minutes", b=f"Your opponents hand you about {gifts_pg:.1f} blunders a game. Solve the Punish set: captures and checks first, every time.", theme="punish"),
+    al = [k for k in bs.get("allowed", {}) if k != "promotion"]; ms_ = [k for k in bs.get("missed", {}) if k not in ("promotion",)]
+    mon_extra = f" Your blunders are most often punished by {MOTIF_LABEL[al[0]].lower()}" + (f", then {MOTIF_LABEL[al[1]].lower()}." if len(al) > 1 else ".") if al else ""
+    tue_extra = f" The tactics you miss most: {MOTIF_LABEL[ms_[0]].lower()}" + (f" and {MOTIF_LABEL[ms_[1]].lower()}." if len(ms_) > 1 else ".") if ms_ else ""
+    week = [dict(day="Monday", t="Blunder check", m="20 minutes", b="Solve the Blunder check set. Before each move, ask what their last move attacks and whether every one of your pieces is defended." + mon_extra, theme="safety"),
+            dict(day="Tuesday", t="Punish the blunder", m="20 minutes", b=f"Your opponents hand you about {gifts_pg:.1f} blunders a game. Solve the Punish set: captures and checks first, every time." + tue_extra, theme="punish"),
             dict(day="Wednesday", t="Three slow games", m="45 minutes", b=slow, link="https://lichess.org" if "lichess" in S["sites"] and "chess.com" not in S["sites"] else "https://www.chess.com/play/online", linkText="Play a game"),
             dict(day="Thursday", t="Checkmate patterns", m="15 minutes", b="Solve the Finish them set: mates you missed in your own games. Then do 10 minutes of mate-in-2 puzzles.", theme="mate"),
             dict(day="Friday", t="Opening repair", m="20 minutes", b=fri, theme="opening"),
@@ -203,20 +236,25 @@ def narrative(S, P, B, M, name):
     sites = " and ".join(S["sites"]).replace("other", "your PGN")
     return dict(
         title=title, headline=f"{prog} {head}", dek=dek, kpi=kpi,
-        chartCap=f"{cat.title()} rating, game by game", ratingFrom=fmtdate(S["rating"][0][0].replace("-", "."))[-8:] if S.get("rating") else "",
+        chartCap=f"{cat.title()} rating, game by game",
         styleTitle=f"What your {G_n:,} {cat} games say about you",
         styleLede="Here's what stands out once every move is checked. Winning chances are the engine's estimate of how likely you are to win a position, from 0 to 100%.",
         strengths=[{k: v for k, v in s.items() if k in ("k", "kl", "t", "b")} for s in st],
         weak=[{k: v for k, v in w.items() if k in ("k", "kl", "t", "b")} for w in weak],
         clockNote=("Your blunder rate jumps when you're short of time, so manage the clock earlier in the game." if trouble
                    else "About the same at every clock reading. Your blunders come from threats you didn't see, not from time trouble."),
-        plan=dict(lede="Seven short sessions, about two and a half hours a week. Each one targets something the engine found in your games, and most use the puzzles from your own positions further down this page.",
+        plan=dict(lede="Start every day with Today's 10 in Practice (about 10 minutes): puzzles you got wrong come back until they stick. Then one focus session a day, each aimed at something the engine found in your games.",
                   week=week, rules=rules),
         themes=[dict(id="safety", name="Blunder check", desc="Middlegame positions where you blundered in the game. Find a move that keeps everything safe."),
                 dict(id="punish", name="Punish the blunder", desc="Your opponent had just blundered. Find the move that makes them pay."),
                 dict(id="mate", name="Finish them", desc="You had a forced checkmate here and missed it in the game."),
                 dict(id="opening", name="Opening alarm", desc="Mistakes from the first 10 moves of your games."),
                 dict(id="endgame", name="Endgame technique", desc="You were winning this endgame. Find the move that keeps the win.")],
+        note=default_note(S),
+        lessLede="The moments that teach the most: one example for each tactic you most often walk into or miss, from your recent games. Red is the move you played, green the better one.",
+        progLede="The habits your training targets, month by month (months with at least 15 analysed games; the blue bar is the latest). Refresh the coach every week or two to see whether they move.",
+        progNote="Lower is better for blunders and loose pieces; higher is better for punishing mistakes and accuracy.",
+        lessons={},
         pracLede=f"{len(P)} positions from your own games, most recent first. Tap a piece, then the square to move it to. If your move isn't right you'll see why, and your progress is saved in this browser.",
         bestLede=f"You've won {W:,} {cat} games. These {len(B)} are the ones where you played your best chess: tense positions, very few mistakes, and some genuinely lovely moves. ! marks an only move you found, # a checkmate, ? a slip.",
         foot=(f"Engine analysis by Stockfish of {S['n_an']:,} {cat} games by {S['user']} on {sites}, played {fmtdate(S['an_first'])} to {fmtdate(S['last'])}; "
@@ -230,7 +268,7 @@ def data_part(S, P, B, M):
                       first=fmtdate(S["first"])[-8:], last=fmtdate(S["last"])), record=S["rec"])
     if S.get("rating"):
         (pk, _, pki), (lo, _, loi) = S["peak"], S["low"]
-        D["rating"] = S["rating"]
+        D["rating"] = S["rating"]; D["ratingFrom"] = fmtdate(S["rating"][0][0].replace("-", "."))[-8:]
         D["rmarks"] = [dict(i=loi, elo=lo, label=f"Low {lo}", c="#e07b6e", dy=1), dict(i=pki, elo=pk, label=f"Peak {pk}", c="#9fc0ff", dy=-1),
                        dict(i=len(S["rating"]) - 1, elo=S["now"], label=f"Now {S['now']}", c="#f4ece2", dy=1)]
     else:
@@ -245,6 +283,12 @@ def data_part(S, P, B, M):
     D["openings"] = dict(white=opl("white"), black=opl("black"))
     order = {"safety": 0, "punish": 1, "mate": 2, "opening": 3, "endgame": 4}
     D["puzzles"] = sorted(P, key=lambda p: order.get(p["th"], 9)); D["best"] = B; D["moments"] = M
+    bs = S.get("blindspots")
+    if bs:
+        per = bs["per100"]
+        D["blind"] = {k: [dict(k=m, l=MOTIF_LABEL[m], n=n, p=round(n * per, 1)) for m, n in bs[k].items() if m != "promotion"][:7] for k in ("allowed", "missed")}
+    D["months"] = S.get("months", [])
+    D["motifLabels"] = {k: ("Checkmates" if k == "mate" else "Loose pieces" if k == "free" else v) for k, v in MOTIF_LABEL.items()}
     return D
 
 if __name__ == "__main__":
@@ -264,11 +308,34 @@ if __name__ == "__main__":
     else:
         N = narrative(S, P, B, M, a.name)
         with open(npath, "w") as f: json.dump(N, f, ensure_ascii=False, indent=1)
+    N.pop("ratingFrom", None)   # derived from data, never from the editable text
     D = data_part(S, P, B, M); D.update(N)
+    dpath = os.path.join(a.out, "drills.json")
+    if os.path.exists(dpath):
+        for dr in load(dpath):
+            if dr["puzzles"]:
+                D["themes"] = [t for t in D["themes"] if t["id"] != dr["theme"]["id"]] + [dr["theme"]]
+                D["puzzles"] = D["puzzles"] + dr["puzzles"]
+    lpath = os.path.join(a.out, "lessons.json")
+    L = load(lpath) if os.path.exists(lpath) else []
+    texts = N.get("lessons") or {}
+    for l in L:
+        if l["id"] in texts:
+            l["title"] = texts[l["id"]].get("title", l["title"]); l["text"] = texts[l["id"]].get("text", l["text"])
+    ML = D.get("motifLabels", {})
+    for l in L:
+        l["label"] = ML.get(l["motif"], l["label"])
+    D["lessons"] = L
+    n_all = len(D["puzzles"])
+    if D.get("pracLede", "").split(" ")[0].isdigit():
+        D["pracLede"] = f"{n_all} " + D["pracLede"].split(" ", 1)[1]
+    for k in ("lessLede", "progLede", "progNote", "note"):
+        if k not in N:
+            D[k] = narrative(S, P, B, M, a.name)[k]
     tpl = open(a.template, encoding="utf-8").read()
     blob = json.dumps(D, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = tpl.replace("__TITLE__", N["title"].replace("<", "&lt;")).replace("/*__COACH_DATA__*/null", blob)
     dest = a.html or os.path.join(a.out, "coach.html")
     open(dest, "w", encoding="utf-8").write(html)
-    print(f"Wrote {dest} ({len(html) // 1024} KB): {len(P)} puzzles, {len(B)} best games, {len(M)} moments")
+    print(f"Wrote {dest} ({len(html) // 1024} KB): {len(D['puzzles'])} puzzles, {len(L)} lessons, {len(B)} best games, {len(M)} moments")
     print("Headline:", N["headline"])

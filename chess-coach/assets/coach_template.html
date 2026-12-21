@@ -46,7 +46,7 @@ nav a:hover{color:#fff;border-bottom-color:var(--walnut)}
   <div class="band"><div class="wrap brand"><b id="brand"></b><span id="sub"></span></div></div>
 </header>
 <nav><div class="row scroll">
-  <a href="#overview">Overview</a><a href="#style">Your game</a><a href="#plan">Training plan</a><a href="#practice">Practice</a><a href="#best">Best games</a>
+  <a href="#overview">Overview</a><a href="#style">Your game</a><a href="#lessons">Lessons</a><a href="#plan">Training plan</a><a href="#practice">Practice</a><a href="#progress">Progress</a><a href="#best">Best games</a>
 </div></nav>
 
 <style>
@@ -65,6 +65,9 @@ nav a:hover{color:#fff;border-bottom-color:var(--walnut)}
 .recrow{font-size:14px;color:#c9bcae}
 .recrow .bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:6px;background:#3a332d}
 .recrow .bar i{display:block}
+.cnote{margin-top:28px;background:#2a2420;border-radius:14px;padding:18px 20px;border-left:5px solid #9fc0ff}
+.cnote b{display:block;font-size:14px;color:#9fc0ff;margin-bottom:6px}
+.cnote p{font-size:17px;max-width:90ch}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.rec{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="overview" class="band">
@@ -81,6 +84,7 @@ nav a:hover{color:#fff;border-bottom-color:var(--walnut)}
       </div>
     </div>
     <div class="rec" id="rec"></div>
+    <div class="cnote" id="cnote"></div>
   </div>
 </section>
 
@@ -115,6 +119,16 @@ nav a:hover{color:#fff;border-bottom-color:var(--walnut)}
     <div class="cards" id="weak"></div>
     <div class="grid2">
       <div>
+        <div class="sub"><h3>Tactics that beat you</h3></div>
+        <div class="bars" id="bsA"></div>
+        <p class="note">How your blunders were punished: the tactic in your opponent's best reply, per 100 games.</p>
+      </div>
+      <div>
+        <div class="sub"><h3>Tactics you missed</h3></div>
+        <div class="bars" id="bsM"></div>
+        <p class="note">Winning tactics that were on the board after your opponent's mistake, and that you didn't play, per 100 games.</p>
+      </div>
+      <div>
         <div class="sub"><h3>Blunders by phase of the game</h3></div>
         <div class="bars" id="phases"></div>
         <p class="note">Blunders per 100 of your moves. A blunder here means a move that dropped your winning chances by 20 points or more.</p>
@@ -134,6 +148,27 @@ nav a:hover{color:#fff;border-bottom-color:var(--walnut)}
       </div>
     </div>
     <p class="note">Score = wins plus half the draws, as a share of games. Openings you have played often are shown, grouped by family.</p>
+  </div>
+</section>
+
+<style>
+.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:24px}
+.lesson{background:var(--panel);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.lesson .board{flex:none;width:100%}
+.lesson .k{font-size:13px;font-weight:800;color:var(--bad)}
+.lesson .k.m{color:var(--acc)}
+.lesson h3{font-size:19px}
+.lesson p{font-size:16px}
+.lesson .meta{font-size:13px;color:var(--mute)}
+.lesson .key{font-size:13px;color:var(--mute)}
+.lesson .key i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:4px}
+.lesson button{min-height:40px;align-self:flex-start}
+</style>
+<section id="lessons" class="band">
+  <div class="wrap">
+    <h2>Lessons from your own games</h2>
+    <p class="lede" id="lessLede"></p>
+    <div class="lgrid" id="lgrid"></div>
   </div>
 </section>
 
@@ -206,7 +241,8 @@ nav a:hover{color:#fff;border-bottom-color:var(--walnut)}
   <div class="wrap">
     <h2>Practice positions from your own games</h2>
     <p class="lede" id="pracLede">Every position below happened in one of your games. Tap a piece, then tap the square you want to move it to.</p>
-    <div class="chips" id="chips" role="group" aria-label="Puzzle themes"></div>
+    <div class="chips" id="chips" role="group" aria-label="Puzzle sets"></div>
+    <div class="chips" id="mchips" role="group" aria-label="Train one tactic"></div>
     <div class="trainer">
       <div class="bw"><div class="board" id="pboard"></div></div>
       <div class="ppanel">
@@ -223,6 +259,27 @@ nav a:hover{color:#fff;border-bottom-color:var(--walnut)}
         <div class="prog" id="pprog"></div>
       </div>
     </div>
+  </div>
+</section>
+
+<style>
+.minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:24px}
+.mini{background:var(--panel);border-radius:14px;padding:16px}
+.mini h3{font-size:16px}
+.mini .v{font-size:34px;font-weight:800;line-height:1.1;margin-top:6px}
+.mini .d{font-size:14px;font-weight:700}
+.mini .d.good{color:var(--good)}.mini .d.bad{color:var(--bad)}
+.mbars{display:flex;align-items:flex-end;gap:3px;height:90px;margin-top:12px}
+.mbars i{flex:1;background:var(--walnut);border-radius:3px 3px 0 0;min-height:2px}
+.mbars i:last-child{background:var(--acc)}
+.mlab{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+</style>
+<section id="progress" class="band">
+  <div class="wrap">
+    <h2>Is your training working?</h2>
+    <p class="lede" id="progLede"></p>
+    <div class="minis" id="minis"></div>
+    <p class="note" id="progNote"></p>
   </div>
 </section>
 
@@ -327,6 +384,7 @@ function overview(){
   $('kpis').innerHTML=D.kpi.map(k=>`<div class="kpi${k.up?' up':''}"><b>${esc(k.v)}</b><span>${esc(k.l)}</span></div>`).join('');
   const R=D.record;const col={W:'#9fc0ff',D:'#b9ab9c',L:'#e07b6e'};
   $('rec').innerHTML=[['All rapid games',R.all],['As White',R.white],['As Black',R.black]].map(([l,r])=>{const n=r.W+r.D+r.L;return `<div class="recrow">${l}: <b style="color:#f4ece2">${r.W} wins · ${r.D} draws · ${r.L} losses</b><div class="bar">${['W','D','L'].map(k=>`<i style="width:${100*r[k]/n}%;background:${col[k]}"></i>`).join('')}</div></div>`}).join('');
+  if(D.note&&D.note.text){$('cnote').innerHTML=`<b>${esc(D.note.title||'Coach\u2019s note')}</b><p>${esc(D.note.text)}</p>`}else $('cnote').style.display='none';
   const svg=$('rchart');const pts=D.rating||[];if(pts.length<2){$('chartbox').style.display='none';return}
   $('rrange').textContent=`${pts.length.toLocaleString()} games since ${D.ratingFrom}`;
   const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const pad={l:40,r:12,t:16,b:26};
@@ -352,6 +410,7 @@ function style(){
   const cm=Math.max(...D.clock.map(p=>p.bl));
   bars('clock',D.clock.map(p=>({l:p.l,v:p.bl,c:p.bl===cm?'hot':''})),cm*1.1,r=>r.v.toFixed(1));
   $('clockNote').textContent=D.clockNote;
+  if(D.blind){const bs=(el,a)=>{const m=Math.max(1,...a.map(x=>x.p));bars(el,a.map((x,k)=>({l:x.l,v:x.p,c:k===0?'hot':''})),m*1.1,r=>r.v.toFixed(1))};bs('bsA',D.blind.allowed);bs('bsM',D.blind.missed)}
   const op=(el,a)=>bars(el,a.map(o=>({l:`${o.name} · ${o.n}`,v:o.score,c:o.score>=55?'cool':o.score<45?'hot':''})),100,r=>r.v.toFixed(0)+'%');
   op('opW',D.openings.white);op('opB',D.openings.black)}
 
@@ -360,22 +419,64 @@ function plan(){
   $('planLede').textContent=D.plan.lede;
   $('week').innerHTML=D.plan.week.map(d=>`<div class="day"><span class="d">${esc(d.day)}</span><h3>${esc(d.t)}</h3><span class="m">${esc(d.m)}</span><p>${esc(d.b)}</p>${d.theme?`<a href="#practice" data-theme="${esc(d.theme)}">Open these puzzles</a>`:d.link?`<a href="${esc(d.link)}">${esc(d.linkText)}</a>`:''}</div>`).join('');
   $('rules').innerHTML=D.plan.rules.map(r=>`<div class="rule"><b>${esc(r.t)}</b><span>${esc(r.b)}</span></div>`).join('');
-  $('week').addEventListener('click',e=>{const a=e.target.closest('[data-theme]');if(a){S.theme=a.dataset.theme;S.idx=0;loadPuzzle();save()}})}
+  $('week').addEventListener('click',e=>{const a=e.target.closest('[data-theme]');if(a){S.theme=a.dataset.theme;S.motif=null;S.idx=0;loadPuzzle();save()}})}
+
+/* ---------- lessons ---------- */
+function lessons(){const L=D.lessons||[];if(!L.length){$('lessons').style.display='none';return}
+  $('lessLede').textContent=D.lessLede||'';
+  $('lgrid').innerHTML=L.map((l,k)=>`<div class="lesson"><div class="board" id="lb${k}"></div>
+    <div class="key"><i style="background:#c8372d"></i>your move <i style="background:#2d7d4f;margin-left:10px"></i>the better move</div>
+    <span class="k${l.kind==='missed'?' m':''}">${l.kind==='missed'?'Missed':'Walked into'}: ${esc(l.label.toLowerCase())} · ${l.count} times in your games</span>
+    <h3>${esc(l.title)}</h3><p>${esc(l.text)}</p>
+    ${l.kind==='allowed'?`<button data-l="${k}" aria-pressed="false">Show their reply</button>`:''}
+    <span class="meta">vs ${esc(l.g.opp)} · ${esc(l.g.date)} · move ${l.g.no} · <a href="${esc(l.g.link)}" target="_blank" rel="noopener">open the game</a></span></div>`).join('');
+  const boards=L.map((l,k)=>{const b=Board($('lb'+k),{flip:l.me==='b'});b.set(l.fen,{marks:lastMarks(l.last),arrows:[[l.played,'#c8372d'],[l.best,'#2d7d4f']]});return b});
+  $('lgrid').addEventListener('click',e=>{const bt=e.target.closest('[data-l]');if(!bt)return;const k=+bt.dataset.l,l=L[k],on=bt.getAttribute('aria-pressed')!=='true';bt.setAttribute('aria-pressed',on);bt.textContent=on?'Back to your move':'Show their reply';
+    if(on)boards[k].set(l.fen_after,{marks:lastMarks(l.played),arrows:[[l.reply,'#c8372d']]});else boards[k].set(l.fen,{marks:lastMarks(l.last),arrows:[[l.played,'#c8372d'],[l.best,'#2d7d4f']]})})}
+
+/* ---------- progress ---------- */
+function progressSec(){const M=D.months||[];if(M.length<2){$('progress').style.display='none';return}
+  $('progLede').textContent=D.progLede||'';$('progNote').textContent=D.progNote||'';
+  const spec=[['Blunders per game','bl',true,v=>v.toFixed(2)],['Loose pieces given away per game','free',true,v=>v.toFixed(2)],['Opponent blunders you punished','punish',false,v=>v.toFixed(0)+'%'],['Accuracy','acc',false,v=>v.toFixed(1)+'%']];
+  const ml=m=>{const [y,mo]=m.split('-');return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+mo-1]+' '+y.slice(2)};
+  $('minis').innerHTML=spec.map(([t,k,lower,f])=>{const a=M.filter(m=>m[k]!==null&&m[k]!==undefined);if(a.length<2)return'';const vs=a.map(m=>m[k]);const mx=Math.max(...vs),mn=Math.min(...vs);
+    const last=vs[vs.length-1],avg=vs.slice(0,-1).reduce((x,y)=>x+y,0)/(vs.length-1),d=last-avg,good=lower?d<0:d>0;
+    return `<div class="mini"><h3>${t}</h3><div class="v">${f(last)}</div><div class="d ${Math.abs(d)<1e-9?'':good?'good':'bad'}">${(good?'better':'worse')+' than your average ('+f(avg)+')'}</div>
+      <div class="mbars" aria-hidden="true">${vs.map((v,i)=>`<i title="${ml(a[i].m)}: ${f(v)}" style="height:${10+90*(v-mn)/Math.max(1e-9,mx-mn)}%"></i>`).join('')}</div>
+      <div class="mlab"><span>${ml(a[0].m)}</span><span>${ml(a[a.length-1].m)}</span></div></div>`}).join('')}
 
 /* ---------- practice ---------- */
-let S={theme:'all',idx:0,solved:{},best:0,ply:0};
+let S={theme:'daily',motif:null,idx:0,solved:{},srs:{},log:{},daily:{d:'',ids:[]},best:0,ply:0};
+const ymd=t=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+const today=()=>ymd(new Date());
+const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return ymd(new Date(y,m-1,d+n))};
+const GAP=[1,2,4,8,16,32];
+function grade(p,good){const t=today();const o=S.srs[p.id]||{b:0};if(o.t===t)return;const b=good?Math.min((o.b||0)+1,5):0;S.srs[p.id]={b,d:addDays(t,GAP[b]),t};S.log[t]=(S.log[t]||0)+1;save()}
+function streak(){let d=today();if(!S.log[d])d=addDays(d,-1);let n=0;while(S.log[d]){n++;d=addDays(d,-1)}return n}
+function dailyList(){const t=today();const byId=Object.fromEntries(D.puzzles.map(p=>[p.id,p]));
+  if(!S.daily||S.daily.d!==t||!S.daily.ids.every(i=>byId[i])){const due=D.puzzles.filter(p=>S.srs[p.id]&&S.srs[p.id].d<=t).sort((a,b)=>S.srs[a.id].b-S.srs[b.id].b);
+    const fresh=D.puzzles.filter(p=>!S.srs[p.id]);const groups={};fresh.forEach(p=>(groups[p.th]=groups[p.th]||[]).push(p));const order=Object.values(groups);const mix=[];
+    for(let k=0;mix.length<fresh.length;k++)order.forEach(g=>{if(g[k])mix.push(g[k])});
+    S.daily={d:t,ids:due.slice(0,10).concat(mix).slice(0,10).map(p=>p.id)};save()}
+  return S.daily.ids.map(i=>byId[i])}
 let KEY='coach.v1';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let PB,P,cur,tries=0,sel=null,locked=false,hintOn=false;
-const list=()=>D.puzzles.filter(p=>S.theme==='all'||p.th===S.theme);
-function chips(){const all=[{id:'all',name:'All'}].concat(D.themes);
-  $('chips').innerHTML=all.map(t=>{const ps=D.puzzles.filter(p=>t.id==='all'||p.th===t.id);const s=ps.filter(p=>S.solved[p.id]).length;return `<button class="chip" aria-pressed="${S.theme===t.id}" data-t="${t.id}">${esc(t.name)}<small>${s}/${ps.length}</small></button>`}).join('');
+const list=()=>S.theme==='daily'?dailyList():D.puzzles.filter(p=>(S.theme==='all'||p.th===S.theme)&&(!S.motif||(p.tags||[]).includes(S.motif)));
+function chips(){const t0=today();const dl=dailyList();const doneToday=dl.filter(p=>S.srs[p.id]&&S.srs[p.id].t===t0).length;
+  const all=[{id:'daily',name:'Today\u2019s 10'},{id:'all',name:'All'}].concat(D.themes);
+  $('chips').innerHTML=all.map(t=>{if(t.id==='daily')return `<button class="chip" aria-pressed="${S.theme==='daily'}" data-t="daily">${esc(t.name)}<small>${doneToday}/${dl.length}</small></button>`;
+    const ps=D.puzzles.filter(p=>t.id==='all'||p.th===t.id);if(!ps.length)return'';const s=ps.filter(p=>S.solved[p.id]).length;return `<button class="chip" aria-pressed="${S.theme===t.id}" data-t="${t.id}">${esc(t.name)}<small>${s}/${ps.length}</small></button>`}).join('');
+  const ML=D.motifLabels||{};const mc={};D.puzzles.forEach(p=>(p.tags||[]).forEach(x=>mc[x]=(mc[x]||0)+1));
+  const ms=Object.entries(mc).filter(([k,n])=>n>=3&&ML[k]).sort((a,b)=>b[1]-a[1]);
+  $('mchips').innerHTML=ms.length?`<span style="align-self:center;font-size:14px;color:var(--mute);margin-right:4px">Train one tactic:</span>`+ms.map(([k,n])=>`<button class="chip" aria-pressed="${S.motif===k&&S.theme!=='daily'}" data-m="${k}">${esc(ML[k])}<small>${n}</small></button>`).join(''):'';
   const L=D.puzzles.length,s=D.puzzles.filter(p=>S.solved[p.id]).length,first=D.puzzles.filter(p=>S.solved[p.id]==='first').length;
-  $('pprog').innerHTML=`${s} of ${L} solved · ${first} on the first try<div class="bar"><i style="width:${100*s/L}%"></i></div>`}
-function loadPuzzle(){const ls=list();if(!ls.length)return;S.idx=((S.idx%ls.length)+ls.length)%ls.length;P=ls[S.idx];tries=0;sel=null;locked=false;hintOn=false;
+  const due=D.puzzles.filter(p=>S.srs[p.id]&&S.srs[p.id].d<=t0).length,sk=streak();
+  $('pprog').innerHTML=`Today: ${doneToday} of ${dl.length} done${sk?` · ${sk}-day streak`:''} · ${due} due for review<br>${s} of ${L} solved overall · ${first} on the first try<div class="bar"><i style="width:${100*s/L}%"></i></div><span style="font-size:13px">Puzzles you miss come back tomorrow; ones you solve first time come back after 2, 4, 8, 16 and 32 days.</span>`}
+function loadPuzzle(){const ls=list();if(!ls.length){if(S.motif){S.motif=null;return loadPuzzle()}if(S.theme!=='all'){S.theme='all';return loadPuzzle()}return}S.idx=((S.idx%ls.length)+ls.length)%ls.length;P=ls[S.idx];tries=0;sel=null;locked=false;hintOn=false;
   PB.flip=P.me==='b';cur=parseFen(P.fen);PB.set(cur,{marks:lastMarks(P.last)});
-  const th=D.themes.find(t=>t.id===P.th);
-  $('pctx').innerHTML=`${esc(th.name)} · puzzle ${S.idx+1} of ${ls.length} · from your game vs ${esc(P.g.opp)}, ${esc(P.g.date)}, move ${P.g.no} · <a href="${esc(P.g.link)}" target="_blank" rel="noopener">game on chess.com</a>`;
+  const th=D.themes.find(t=>t.id===P.th)||{name:'',desc:''};const setName=S.theme==='daily'?'Today\u2019s 10 · '+th.name:th.name;
+  $('pctx').innerHTML=`${esc(setName)} · puzzle ${S.idx+1} of ${ls.length} · from your game vs ${esc(P.g.opp)}, ${esc(P.g.date)}, move ${P.g.no}${P.g.link?` · <a href="${esc(P.g.link)}" target="_blank" rel="noopener">open the game</a>`:''}`;
   $('ptask').textContent=`You're ${P.me==='w'?'White':'Black'}. ${P.task}`;
   $('pdesc').textContent=th.desc;
   $('pfb').className='fb';$('pfb').textContent=P.last?'Their last move is highlighted in yellow.':'';chips()}
@@ -386,18 +487,19 @@ function onSq(i){if(locked)return;
   if(sel!==null&&i!==sel){let us=targets(sel).filter(u=>u.slice(2,4)===sqName(i));if(us.length){const u=us.find(x=>x.endsWith('q'))||us[0];return tryMove(u)}}
   sel=myPiece(i)&&i!==sel?i:null;PB.set(cur,{marks:mark()})}
 function tryMove(u){const [san,cp]=P.legal[u];sel=null;const ok=P.ok.includes(u);const after=applyUci(cur,u);
-  if(ok){locked=true;PB.set(after,{marks:lastMarks(u)});const first=tries===0&&!hintOn;if(!S.solved[P.id]||first)S.solved[P.id]=S.solved[P.id]==='first'?'first':(first?'first':'later');save();
-    $('pfb').className='fb ok';$('pfb').innerHTML=`<b>${esc(san)}${first?' — first try, well done!':' — that\u2019s it!'}</b> ${esc(P.why)}${P.line?`<br><span style="color:var(--mute)">Line: ${esc(P.line)}</span>`:''}${P.g.played?`<br><span style="color:var(--mute)">${esc(P.g.played)}</span>`:''}`;
+  if(ok){locked=true;PB.set(after,{marks:lastMarks(u)});const first=tries===0&&!hintOn;grade(P,first);if(!S.solved[P.id]||first)S.solved[P.id]=S.solved[P.id]==='first'?'first':(first?'first':'later');save();
+    $('pfb').className='fb ok';$('pfb').innerHTML=`<b>${esc(san)}${first?' — first try, well done!':' — that\u2019s it!'}</b> ${esc(P.why)}${P.tag&&D.motifLabels&&D.motifLabels[P.tag]?` <span style="color:var(--mute)">Tactic: ${esc(D.motifLabels[P.tag])}.</span>`:''}${P.line?`<br><span style="color:var(--mute)">Line: ${esc(P.line)}</span>`:''}${P.g.played?`<br><span style="color:var(--mute)">${esc(P.g.played)}</span>`:''}`;
     if(P.cont){let k=0;const step=()=>{if(k>=P.cont.length)return;const nxt=applyUci(PB.a,P.cont[k]);PB.set(nxt,{marks:lastMarks(P.cont[k])});k++;setTimeout(step,900)};setTimeout(step,900)}
     chips()}
   else{tries++;locked=true;PB.set(after,{marks:lastMarks(u)});$('pfb').className='fb no';$('pfb').innerHTML=(cp>=60&&cp<9000?`<b>${esc(san)}</b> is playable (${esc(fmtCp(cp))}), but there's a clearly stronger move here. `:`<b>${esc(san)}</b> isn't it: after it the position is ${esc(fmtCp(cp))} for you. `)+(tries>=2?'Try the hint.':'Have another look.');
     setTimeout(()=>{locked=false;PB.set(cur,{marks:mark()})},1300)}}
 function practice(){PB=Board($('pboard'));PB.onClick=onSq;
   $('pracLede').textContent=D.pracLede;
-  $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){S.theme=b.dataset.t;S.idx=0;save();loadPuzzle()}});
+  $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){S.theme=b.dataset.t;S.motif=null;S.idx=0;save();loadPuzzle()}});
+  $('mchips').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){S.motif=S.motif===b.dataset.m&&S.theme!=='daily'?null:b.dataset.m;if(S.theme==='daily')S.theme='all';S.idx=0;save();loadPuzzle()}});
   $('bNext').onclick=()=>{S.idx++;save();loadPuzzle()};$('bPrev').onclick=()=>{S.idx--;save();loadPuzzle()};
   $('bHint').onclick=()=>{if(locked)return;hintOn=true;PB.set(cur,{marks:mark()});$('pfb').className='fb';$('pfb').textContent=P.hint};
-  $('bShow').onclick=()=>{locked=true;PB.set(cur,{marks:lastMarks(P.last),arrows:[[P.sol[0],'#2459e0']]});if(!S.solved[P.id]){S.solved[P.id]='shown';save()}$('pfb').className='fb';$('pfb').innerHTML=`<b>${esc(P.legal[P.sol[0]][0])}</b> ${esc(P.why)}${P.line?`<br><span style="color:var(--mute)">Line: ${esc(P.line)}</span>`:''}`;chips()};
+  $('bShow').onclick=()=>{locked=true;PB.set(cur,{marks:lastMarks(P.last),arrows:[[P.sol[0],'#2459e0']]});grade(P,false);if(!S.solved[P.id]){S.solved[P.id]='shown';save()}$('pfb').className='fb';$('pfb').innerHTML=`<b>${esc(P.legal[P.sol[0]][0])}</b> ${esc(P.why)}${P.line?`<br><span style="color:var(--mute)">Line: ${esc(P.line)}</span>`:''}`;chips()};
   loadPuzzle()}
 
 /* ---------- best games ---------- */
@@ -440,7 +542,8 @@ function moments(){$('moments').innerHTML=D.moments.map((m,k)=>`<div class="mom"
   D.moments.forEach((m,k)=>{const b=Board($('mb'+k),{flip:m.me==='b',coords:false});b.set(m.fen,{arrows:[[m.mv,'#2459e0']]})})}
 
 function boot(data){D=data;KEY='coach.'+D.who.user.toLowerCase();try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-  overview();style();plan();
+  S.srs=S.srs||{};S.log=S.log||{};S.daily=S.daily||{d:'',ids:[]};S.solved=S.solved||{};
+  overview();style();lessons();plan();progressSec();
   if(D.puzzles.length)practice();else $('practice').style.display='none';
   if(D.best.length)best();else{$('gpick').style.display='none';document.querySelector('.replay').style.display='none'}
   if(!D.moments.length){const m=$('moments');m.previousElementSibling.style.display='none';m.previousElementSibling.previousElementSibling.style.display='none'}
