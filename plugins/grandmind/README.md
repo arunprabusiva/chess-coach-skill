@@ -6,7 +6,7 @@ GrandMind is a free personal chess coach for Claude. Give Claude your chess.com 
 
 ## Why GrandMind
 
-Most chess sites review one game at a time, or cap you at a few dozen or a thousand games. GrandMind analyses your whole history. It also brings back the puzzles you miss until you've learned them (spaced repetition), and it shows which tactics you walk into and which you miss. You can ask it questions in the Claude you already use. It's free and open source, and needs no account.
+Most chess sites review one game at a time, or cap you at a few dozen or a thousand games. GrandMind analyses your whole history. It also brings back the puzzles you miss until you've learned them (spaced repetition), and it shows which tactics you walk into and which you miss. You can ask it questions in the Claude you already use. It's free and open source, with no extra sign-up.
 
 ## What you get
 
@@ -39,7 +39,7 @@ After installing the plugin, ask Claude something like:
 - "Analyse my Lichess games and tell me what I keep doing wrong."
 - "Here is a PGN of my games. Build me a training plan."
 
-Claude runs the analysis, then gives you the coach as a single web page (`coach.html`). You can open it on a phone or a computer, with no account and no subscription.
+Claude runs the analysis, then gives you the coach as a single web page (`coach.html`). You can open it on a phone or a computer, with no extra sign-up and no subscription.
 
 ## What the plugin runs, fetches and stores
 

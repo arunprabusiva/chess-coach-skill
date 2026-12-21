@@ -8,7 +8,7 @@ Most chess tools give you a **report**. This one runs the **coaching loop**: it 
 
 Give Claude your chess.com or Lichess username. It runs **Stockfish** over every move of your history and builds you a personal coach, then keeps coaching.
 
-> **Why GrandMind?** Your whole history, not one game a day · Puzzles from your own games that come back until you've learned them · Knows which tactics you walk into and which you miss · A coach you can ask, inside the Claude you already use · Free, open source, no account. [See how it compares →](#how-it-compares)
+> **Why GrandMind?** Your whole history, not one game a day · Puzzles from your own games that come back until you've learned them · Knows which tactics you walk into and which you miss · A coach you can ask, inside the Claude you already use · Free, open source, no extra sign-up. [See how it compares →](#how-it-compares)
 
 ![Overview of the coach app](docs/overview.jpg)
 
@@ -78,7 +78,7 @@ I ([arunprabusiva](https://www.chess.com/member/arunprabusiva)) ran it on my own
 | **Ask your coach anything** | ✅ | — | — | — | 🟡 paid | ✅ |
 | **Custom drills on request** | ✅ | — | — | 🟡 | — | — |
 | **Progress over time** | ✅ | ✅ | ✅ | ✅ | ✅ | — |
-| **No account needed** | ✅ | — | — | — | — | 🟡 |
+| **No extra sign-up** | ✅ | — | — | — | — | 🟡 |
 | **Open source** | ✅ | — | ✅ | — | — | 🟡 |
 
 ✅ yes · 🟡 partly · — not offered, or not listed on the product's own pages
@@ -101,7 +101,7 @@ Prices and features change. If something here is wrong, please [open an issue](h
 2. **Training that remembers.** Puzzles you miss come back tomorrow and keep coming back until they stick. Lichess players keep asking for it, and none of the big sites list it for your own positions.
 3. **It knows *which* tactic beats you.** Not just "you blundered 2.2 times a game", but "your loose pieces get taken 823 times; you walk into forks 322 times; you missed 158 mates".
 4. **A coach you can talk to, with no extra subscription.** Ask why you lose with Black, or for a drill on one opening. Claude answers from your numbers.
-5. **Yours.** No account, no ads, MIT-licensed. Your coach is one HTML file you keep.
+5. **Yours.** No extra sign-up, no ads, MIT-licensed. Your coach is one HTML file you keep.
 
 ### Where others are ahead (honestly)
 - **Instant review.** chess.com and Lichess review a game seconds after you play it. GrandMind is a coach you refresh every week or two.
