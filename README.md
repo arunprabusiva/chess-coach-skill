@@ -1,4 +1,8 @@
-# ♞ Chess Coach: a free Claude skill that coaches you from your whole game history
+<p align="center"><img src="docs/grandmind-icon.png" width="128" alt="GrandMind icon"></p>
+
+# GrandMind: a free chess coach for Claude, built from your whole game history
+
+***Train your mind like a grandmaster.*** GrandMind is a free, open-source Claude plugin. Its `chess-coach` skill turns your own games into a personal coach.
 
 Most chess tools give you a **report**. This one runs the **coaching loop**: it diagnoses your games, trains you on your own positions, re-measures whether your habits improve, and answers your questions. All of it happens inside your own Claude, free and open source.
 
@@ -75,7 +79,7 @@ What makes this one different isn't any single feature. It's the full loop (**di
 
 ## Quick start
 
-1. **Install the skill** (see [Install](#install)).
+1. **Install GrandMind** (see [Install](#install)).
 2. **Ask Claude:** *"Analyse my chess.com games and build me a chess coach. My username is `your_name`."*
 3. **Open your coach** a few minutes later and start with **Today's 10**.
 
@@ -83,7 +87,19 @@ What makes this one different isn't any single feature. It's the full loop (**di
 
 ## Install
 
+### Claude Code (plugin)
+```
+/plugin install grandmind --marketplace arunprabusiva/chess-coach-skill
+```
+On older versions of Claude Code, add the marketplace first:
+```
+/plugin marketplace add arunprabusiva/chess-coach-skill
+/plugin install grandmind@grandmind
+```
+Then ask in plain words, or type `/grandmind:chess-coach`. You need Python 3 and Stockfish (`brew install stockfish`, `sudo apt install stockfish`, or [stockfishchess.org](https://stockfishchess.org)).
+
 ### Claude apps (claude.ai on web or desktop)
+Once GrandMind is listed in Claude's plugin directory, you'll be able to add it from the **Plugins** page. Until then, upload the skill yourself:
 1. Download **[`chess-coach.zip`](chess-coach.zip)**. [`chess-coach.skill`](chess-coach.skill) is the same skill in Claude's own format.
 2. Open the **Plugins** page in Claude (claude.ai/plugins), choose **Add › Upload plugin**, and select the zip.
 3. Make sure Claude can run code. The skill runs Python and Stockfish in Claude's workspace.
@@ -92,12 +108,12 @@ Notes:
 - On Team or Enterprise plans, an owner may need to allow skills and code execution.
 - The Android app has no Plugins page, so install from the web or desktop. The skill then works in all your chats.
 
-### Claude Code
+### Claude Code (skill only, without the plugin)
 ```bash
 git clone https://github.com/arunprabusiva/chess-coach-skill
-cp -r chess-coach-skill/chess-coach ~/.claude/skills/
+cp -r chess-coach-skill/plugins/grandmind/skills/chess-coach ~/.claude/skills/
 ```
-Then ask in plain words, or type `/chess-coach`. You need Python 3 and Stockfish (`brew install stockfish`, `sudo apt install stockfish`, or [stockfishchess.org](https://stockfishchess.org)).
+Then ask in plain words, or type `/chess-coach`.
 
 ### Other agent tools
 It's a standard `SKILL.md` folder with plain Python scripts, so any agent that supports this skill format and can run Python should work.
@@ -165,7 +181,7 @@ It's a standard `SKILL.md` folder with plain Python scripts, so any agent that s
 
 | Problem | What to do |
 |---|---|
-| "Can't reach chess.com / Lichess" | Some Claude workspaces block these sites. Claude will try through a browser, or ask you to attach a PGN (links in [`getting-games.md`](chess-coach/references/getting-games.md)). On a paid individual plan you can allow `api.chess.com` or `lichess.org` in Claude's settings under Capabilities; on Team/Enterprise plans an admin does this. |
+| "Can't reach chess.com / Lichess" | Some Claude workspaces block these sites. Claude will try through a browser, or ask you to attach a PGN (links in [`getting-games.md`](plugins/grandmind/skills/chess-coach/references/getting-games.md)). On a paid individual plan you can allow `api.chess.com` or `lichess.org` in Claude's settings under Capabilities; on Team/Enterprise plans an admin does this. |
 | "No games found" | Check the username spelling (case doesn't matter). |
 | "Stockfish not found" | Claude normally installs it. On your own machine, install it and pass `--engine /path/to/stockfish`. |
 | Analysis is slow | Ask Claude to limit it to your most recent games. Interrupted runs resume where they stopped. |
@@ -209,7 +225,7 @@ build_app.py     coaching text (editable narrative.json) + the app  ->  coach.ht
 - Puzzles are kept only when few moves solve them, and only if your game move fails.
 - Best games are ranked by how well you played while the game was still balanced.
 
-To run it without an agent (Python 3 and Stockfish required, run from `chess-coach/scripts/`):
+To run it without an agent (Python 3 and Stockfish required, run from `plugins/grandmind/skills/chess-coach/scripts/`):
 ```bash
 pip install chess
 python fetch_games.py --site chess.com --user YOUR_NAME --out work/games.pgn
@@ -217,15 +233,17 @@ python analyze.py --pgn work/games.pgn --user YOUR_NAME --out work --tz 5.5
 python player_stats.py --out work && python puzzles.py --out work && python lessons.py --out work && python review.py --out work
 python build_app.py --out work --name "Your Name"     # -> work/coach.html
 ```
-Every metric and threshold is documented in [`method.md`](chess-coach/references/method.md).
+Every metric and threshold is documented in [`method.md`](plugins/grandmind/skills/chess-coach/references/method.md).
 
 ---
 
 ## Repo layout
 ```
-chess-coach/          the skill (SKILL.md, scripts/, assets/, references/)
-chess-coach.zip       the skill, zipped for upload in Claude
-chess-coach.skill     the same skill in Claude's .skill format
+.claude-plugin/marketplace.json            the GrandMind marketplace (for /plugin install)
+plugins/grandmind/                          the GrandMind plugin (plugin.json, icon, README, LICENSE)
+plugins/grandmind/skills/chess-coach/       the skill (SKILL.md, scripts/, assets/, references/)
+chess-coach.zip                             the skill, zipped for upload in Claude
+chess-coach.skill                           the same skill in Claude's .skill format
 example/              my own coach app and stats, as a reference
 docs/                 screenshots
 ```

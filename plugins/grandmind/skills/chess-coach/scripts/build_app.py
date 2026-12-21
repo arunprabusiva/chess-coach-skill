@@ -262,6 +262,8 @@ def narrative(S, P, B, M, name):
               "Winning chances and accuracy use the same formula as Lichess; a blunder is a move that drops your winning chances by 20 points or more. "
               "Practice progress is saved in this browser only."))
 
+CREDIT = "Made with GrandMind, a free chess coach for Claude: github.com/arunprabusiva/chess-coach-skill"
+
 def data_part(S, P, B, M):
     cat = S["category"]
     D = dict(who=dict(user=S["user"], games=S["n_all"], site=" / ".join(x for x in S["sites"] if x != "other") or "PGN",
@@ -310,6 +312,8 @@ if __name__ == "__main__":
         with open(npath, "w") as f: json.dump(N, f, ensure_ascii=False, indent=1)
     N.pop("ratingFrom", None)   # derived from data, never from the editable text
     D = data_part(S, P, B, M); D.update(N)
+    if CREDIT not in D.get("foot", ""):   # keep the credit even when narrative.json was edited or is older
+        D["foot"] = (D.get("foot", "").rstrip() + " " + CREDIT).strip()
     dpath = os.path.join(a.out, "drills.json")
     if os.path.exists(dpath):
         for dr in load(dpath):

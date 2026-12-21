@@ -3,9 +3,9 @@ name: chess-coach
 description: Build a personal chess coach from a player's own chess.com or Lichess games and keep coaching them. It covers Stockfish analysis of their whole history, a tactical blind-spot profile (forks, pins, loose pieces, mates they miss or walk into), lessons explained in plain words, a daily spaced-repetition trainer built from their own positions, a monthly habit scorecard, and a review of their best games with praise. A free alternative to paid game-review sites. Use it whenever someone wants their chess games analysed or reviewed, asks what they're doing wrong at chess or how to improve their rating, or wants puzzles, drills, a training plan, a progress check or a tutor based on their own games. Also use it when they share a chess.com/Lichess username or a PGN of their games, even if they never say "coach" or "app".
 ---
 
-# Chess coach
+# Chess coach (GrandMind)
 
-Most game-review tools stop at a report. This skill runs the whole coaching loop, in four parts:
+This skill is part of the GrandMind plugin ("Train your mind like a grandmaster"). Most game-review tools stop at a report. This skill runs the whole coaching loop, in four parts:
 1. **Diagnose.** Analyse the player's entire history, find what loses them games, and profile their tactical blind spots: which tactics they walk into and which they miss.
 2. **Train.** Build a daily 10 from positions in their own games, with spaced repetition so missed puzzles return. Add lessons on their most expensive mistakes, explained in plain words.
 3. **Re-measure.** Track a monthly habit scorecard (blunders, loose pieces, punished mistakes, accuracy) and write a coach's note on what changed.
