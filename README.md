@@ -2,6 +2,8 @@
 
 # GrandMind: a free chess coach for Claude, built from your whole game history
 
+[![tests](https://github.com/arunprabusiva/grandmind/actions/workflows/tests.yml/badge.svg)](https://github.com/arunprabusiva/grandmind/actions/workflows/tests.yml)
+
 ***Train your mind like a grandmaster.*** GrandMind is a free, open-source Claude plugin. Its `chess-coach` skill turns your own games into a personal coach.
 
 Most chess tools give you a **report**. This one runs the **coaching loop**: it diagnoses your games, trains you on your own positions, re-measures whether your habits improve, and answers your questions. All of it happens inside your own Claude, free and open source.
@@ -12,7 +14,7 @@ Give Claude your chess.com or Lichess username. It runs **Stockfish** over every
 
 ![Overview of the coach app](docs/overview.jpg)
 
-**Contents:** [Why it's different](#why-its-different) · [See it on real games](#see-it-on-real-games) · [How it compares](#how-it-compares) · [Quick start](#quick-start) · [Install](#install) · [How to use it](#how-to-use-it) · [Using the app](#using-the-app) · [Troubleshooting](#troubleshooting) · [FAQ](#faq) · [How it works](#how-it-works)
+**Contents:** [Why it's different](#why-its-different) · [See it on real games](#see-it-on-real-games) · [How it compares](#how-it-compares) · [Before you start](#before-you-start) · [Quick start](#quick-start) · [Install](#install) · [How to use it](#how-to-use-it) · [Using the app](#using-the-app) · [Troubleshooting](#troubleshooting) · [FAQ](#faq) · [How it works](#how-it-works)
 
 ---
 
@@ -113,11 +115,43 @@ Some self-hosted open-source trainers also turn your games into spaced-repetitio
 
 ---
 
+## Before you start
+
+**What it needs**
+
+| Requirement | Who sets it up |
+|---|---|
+| **Claude that can run code** (the Claude apps with code execution, or Claude Code) | You |
+| **Python 3** | Already in the Claude apps. On your own computer, install it from [python.org](https://www.python.org/downloads/) |
+| **python-chess** | Claude installs it (`pip install chess`) |
+| **Stockfish**, the chess engine | Claude tries to install it. If it can't, run `brew install stockfish` (Mac) or `sudo apt install stockfish` (Linux), or download it from [stockfishchess.org](https://stockfishchess.org/download/) (Windows) and tell Claude where you saved it |
+| **Your games** | Claude downloads them from chess.com or Lichess. If its workspace blocks those sites, attach a PGN file instead |
+
+Stockfish isn't bundled with GrandMind. It's a large program with a different build for each system, and a separate project with its own licence (GPL).
+
+**How long the first run takes**
+
+| Games | Total time on 2 CPU cores |
+|---|---|
+| 40 (the sample below) | about 3 minutes (measured) |
+| 100 | about 4 minutes (measured) |
+| 500 | 10–15 minutes (estimate) |
+| 2,000 | 35–45 minutes (estimate) |
+
+That's the scripts alone; Claude also needs a little time to write your lessons. More cores make it faster. For long histories, Claude may suggest starting with your most recent 800 games. An interrupted analysis resumes where it stopped, and as long as the work folder is kept, a refresh analyses only your new games.
+
+**Try it without a chess account**
+
+Download [`example/sample-games.pgn`](example/sample-games.pgn) (40 real games, usernames removed), attach it, and ask:
+> Build a chess coach from this PGN. The player is `SamplePlayer`.
+
+---
+
 ## Quick start
 
 1. **Install GrandMind** (see [Install](#install)).
 2. **Ask Claude:** *"Analyse my chess.com games and build me a chess coach. My username is `your_name`."*
-3. **Open your coach** a few minutes later and start with **Today's 10**.
+3. **Open your coach** when it's ready ([how long it takes](#before-you-start)) and start with **Today's 10**.
 
 ---
 
@@ -132,7 +166,7 @@ On older versions of Claude Code, add the marketplace first:
 /plugin marketplace add arunprabusiva/grandmind
 /plugin install grandmind@grandmind
 ```
-Then ask in plain words, or type `/grandmind:chess-coach`. You need Python 3 and Stockfish (`brew install stockfish`, `sudo apt install stockfish`, or [stockfishchess.org](https://stockfishchess.org)).
+Then ask in plain words, or type `/grandmind:chess-coach`. See [Before you start](#before-you-start) for what it needs.
 
 ### Claude apps (claude.ai on web or desktop)
 Once GrandMind is listed in Claude's plugin directory, you'll be able to add it from the **Plugins** page. Until then, upload the skill yourself:
@@ -168,7 +202,7 @@ It's a standard `SKILL.md` folder with plain Python scripts, so any agent that s
 | Step | What happens | Typical time |
 |---|---|---|
 | Get your games | From the chess.com / Lichess public API, or the PGN you attach | seconds |
-| Engine analysis | Stockfish evaluates every position you played, in parallel and resumable | ~2 min per 200 games* |
+| Engine analysis | Stockfish evaluates every position you played, in parallel and resumable | ~1.5 min per 100 games* |
 | Profile | Phases, clock, openings, conversion, comebacks, **tactical blind spots**, **monthly scorecard** | seconds |
 | Puzzles | 100 positions from your games, every legal move scored and each tagged by tactic | 3–8 min |
 | Lessons | The most instructive moments, which Claude then explains in plain words | 1–2 min |
@@ -219,7 +253,7 @@ It's a standard `SKILL.md` folder with plain Python scripts, so any agent that s
 |---|---|
 | "Can't reach chess.com / Lichess" | Some Claude workspaces block these sites. Claude will try through a browser, or ask you to attach a PGN (links in [`getting-games.md`](plugins/grandmind/skills/chess-coach/references/getting-games.md)). On a paid individual plan you can allow `api.chess.com` or `lichess.org` in Claude's settings under Capabilities; on Team/Enterprise plans an admin does this. |
 | "No games found" | Check the username spelling (case doesn't matter). |
-| "Stockfish not found" | Claude normally installs it. On your own machine, install it and pass `--engine /path/to/stockfish`. |
+| "Stockfish not found" | Claude normally installs it. If it can't, [install it yourself](#before-you-start) and tell Claude where it is. |
 | Analysis is slow | Ask Claude to limit it to your most recent games. Interrupted runs resume where they stopped. |
 | Few puzzles in one theme or tactic | Puzzles are kept only when few moves solve them. Small game sets give fewer. |
 | Practice progress disappeared | It lives in one browser on one device; a private window starts fresh. |
@@ -273,6 +307,17 @@ Every metric and threshold is documented in [`method.md`](plugins/grandmind/skil
 
 ---
 
+## Tests
+
+```bash
+pip install chess
+python -m unittest -v tests/test_offline.py    # no network, no Stockfish: recorded engine results
+python -m unittest -v tests/test_engine.py     # full run on the sample games, needs Stockfish
+```
+Both run on every push.
+
+---
+
 ## Repo layout
 ```
 .claude-plugin/marketplace.json            the GrandMind marketplace (for /plugin install)
@@ -281,6 +326,8 @@ plugins/grandmind/skills/chess-coach/       the skill (SKILL.md, scripts/, asset
 chess-coach.zip                             the skill, zipped for upload in Claude
 chess-coach.skill                           the same skill in Claude's .skill format
 example/              my own coach app and stats, as a reference
+                      plus sample-games.pgn to try it with
+tests/                offline tests and a full run with Stockfish
 docs/                 screenshots
 ```
 
