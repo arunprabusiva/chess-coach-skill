@@ -12,7 +12,10 @@ Give Claude your chess.com or Lichess username. It runs **Stockfish** over every
 
 > **Why GrandMind?** Your whole history, not one game a day · Puzzles from your own games that come back until you've learned them · Knows which tactics you walk into and which you miss · A coach you can ask, inside the Claude you already use · Free, open source, no extra sign-up. [See how it compares →](#how-it-compares)
 
-![Overview of the coach app](docs/overview.jpg)
+### ▶ [Try the live demo](https://arunprabusiva.github.io/grandmind/example/coach.html)
+A real coach built from my own games. Nothing to install, and it works on a phone.
+
+[![Overview of the coach app](docs/overview.jpg)](https://arunprabusiva.github.io/grandmind/example/coach.html)
 
 **Contents:** [Why it's different](#why-its-different) · [See it on real games](#see-it-on-real-games) · [How it compares](#how-it-compares) · [Before you start](#before-you-start) · [Quick start](#quick-start) · [Install](#install) · [How to use it](#how-to-use-it) · [Using the app](#using-the-app) · [Troubleshooting](#troubleshooting) · [FAQ](#faq) · [How it works](#how-it-works)
 
@@ -61,7 +64,7 @@ I ([arunprabusiva](https://www.chess.com/member/arunprabusiva)) ran it on my own
 
 - **The diagnosis:** I climbed from 472 to a peak of 898. I'm strong at finishing (376 wins by checkmate) and I never give up (201 wins from lost positions). But my blunders are most often punished by a loose piece being taken (823 times), then forks (322), and I've missed a forced mate 158 times.
 - **The progress:** my blunders per game fell from 2.2 (Aug 2025) to about 1.7, and I give away fewer loose pieces than my average.
-- **The app:** download [`example/coach.html`](example/coach.html) and open it in your browser. All the numbers are in [`example/README.md`](example/README.md).
+- **The app:** [open the live demo](https://arunprabusiva.github.io/grandmind/example/coach.html), or download [`example/coach.html`](example/coach.html). All the numbers are in [`example/README.md`](example/README.md).
 
 ---
 
