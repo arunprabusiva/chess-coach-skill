@@ -160,6 +160,17 @@ Download [`example/sample-games.pgn`](example/sample-games.pgn) (40 real games, 
 
 ## Install
 
+### Claude (web or desktop app)
+1. Open the **[Plugins page](https://claude.ai/plugins)** and choose **Add › Add marketplace**.
+2. Enter `arunprabusiva/grandmind`.
+3. Add **GrandMind**, then start a new chat and say: *"Build me a chess coach. My chess.com username is `your_name`."*
+
+Claude needs to be able to run code, so keep code execution turned on.
+
+**No "Add marketplace" option?** Download [`chess-coach.zip`](chess-coach.zip), then choose **Add › Upload plugin** and select it. On Team or Enterprise plans, an owner may need to allow plugins first.
+
+**On a phone:** set it up once on the web or desktop. The Android app has no Plugins page.
+
 ### Claude Code (plugin)
 ```
 /plugin install grandmind --marketplace arunprabusiva/grandmind
@@ -170,16 +181,6 @@ On older versions of Claude Code, add the marketplace first:
 /plugin install grandmind@grandmind
 ```
 Then ask in plain words, or type `/grandmind:chess-coach`. See [Before you start](#before-you-start) for what it needs.
-
-### Claude apps (claude.ai on web or desktop)
-Once GrandMind is listed in Claude's plugin directory, you'll be able to add it from the **Plugins** page. Until then, upload the skill yourself:
-1. Download **[`chess-coach.zip`](chess-coach.zip)**. [`chess-coach.skill`](chess-coach.skill) is the same skill in Claude's own format.
-2. Open the **Plugins** page in Claude (claude.ai/plugins), choose **Add › Upload plugin**, and select the zip.
-3. Make sure Claude can run code. The skill runs Python and Stockfish in Claude's workspace.
-
-Notes:
-- On Team or Enterprise plans, an owner may need to allow skills and code execution.
-- The Android app has no Plugins page, so install from the web or desktop. The skill then works in all your chats.
 
 ### Claude Code (skill only, without the plugin)
 ```bash
