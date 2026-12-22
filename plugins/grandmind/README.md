@@ -32,6 +32,10 @@ This plugin contains written instructions only. It has no scripts, hooks or MCP 
 - **Sends:** apart from requesting those public games, it does not send your data to any other service. Nothing is sent to the plugin's author.
 - **Stores:** working files stay in your Claude workspace.
 
+## Privacy
+
+The author receives no data. Read the full [Privacy policy](https://github.com/arunprabusiva/grandmind/blob/directory/plugins/grandmind/PRIVACY.md).
+
 ## Lite and full
 
 This is the light edition. The full GrandMind is a separate open-source version with tested scripts and a ready-made coach page with daily spaced-repetition puzzles and progress tracking. It is at https://github.com/arunprabusiva/grandmind. The Lite edition does not download or run it.
