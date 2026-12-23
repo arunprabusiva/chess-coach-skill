@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GrandMind: a free chess coach built from your own games</title>
+<meta name="description" content="GrandMind is a free chess coach for Claude. It checks your chess.com or Lichess games with Stockfish, finds the mistakes you repeat, and turns them into puzzles.">
+<link rel="canonical" href="https://grandmind.sharpzeal.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://grandmind.sharpzeal.com/">
+<meta property="og:title" content="Mate in one. I missed it. Can you find it?">
+<meta property="og:description" content="GrandMind is a free chess coach for Claude, built from your own games.">
+<meta property="og:image" content="https://grandmind.sharpzeal.com/share.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b43c0">
+<link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="board.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="hero">
+  <header class="bar wrap">
+    <a class="brand" href="./"><img src="favicon.png" alt="" width="36" height="36">GrandMind</a>
+    <nav aria-label="Main">
+      <a href="#editions">Get it</a>
+      <a href="https://github.com/arunprabusiva/grandmind">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap opening">
+    <div class="say">
+      <h1>Mate in one.<br>I missed it.</h1>
+      <p class="lede">This is my game from 18 December. I’m White, and it’s my move. Can you find what I didn’t?</p>
+    </div>
+    <div class="play">
+      <div id="board" class="board" role="group" aria-label="Chess board, White to move"></div>
+      <div class="verdict">
+        <p id="say" aria-live="polite">Tap a white piece, then the square to move it to.</p>
+        <button id="again" type="button">Show the answer</button>
+      </div>
+    </div>
+    <div class="offer">
+      <p>GrandMind found this position by checking my games with Stockfish. It’s a free chess coach that works inside Claude, and it can do the same with yours.</p>
+      <p class="acts">
+        <a class="btn" href="https://claude.ai/plugins/id/04010361-1326-4962-b117-5ee9c1b809d5%40anthropic-plugin-directory?via=directory">Add to Claude</a>
+        <a class="btn quiet" href="https://arunprabusiva.github.io/grandmind/example/coach.html">Open my coach</a>
+      </p>
+    </div>
+  </main>
+</div>
+
+<section class="wrap habit">
+  <div>
+    <h2>One missed mate is bad luck. This is a habit.</h2>
+    <p>GrandMind checked 1,935 of my games and counted how my opponents punished my blunders. The most common way wasn’t a clever tactic. I left a piece undefended and they took it.</p>
+    <p>That tells me what to practise. It’s different for every player, so yours comes from your games.</p>
+  </div>
+  <figure>
+    <figcaption>How my blunders were punished, times per 100 games</figcaption>
+    <dl class="bars">
+      <div style="--n:42.5"><dt>Undefended piece taken</dt><dd>42.5</dd></div>
+      <div style="--n:16.6"><dt>Fork</dt><dd>16.6</dd></div>
+      <div style="--n:7.9"><dt>Discovered attack</dt><dd>7.9</dd></div>
+      <div style="--n:6.9"><dt>Checkmate, not counting back-rank</dt><dd>6.9</dd></div>
+      <div style="--n:6.3"><dt>Skewer</dt><dd>6.3</dd></div>
+      <div style="--n:4.3"><dt>Pin</dt><dd>4.3</dd></div>
+    </dl>
+  </figure>
+</section>
+
+<section class="wrap coach">
+  <video controls preload="none" playsinline poster="clip-poster.jpg" width="1080" height="1350" aria-label="A 23-second look at the GrandMind coach page. No sound.">
+    <source src="clip.mp4" type="video/mp4">
+  </video>
+  <div>
+    <h2>Then it trains you on your own positions</h2>
+    <h3>Puzzles you’ve already met</h3>
+    <p>Each one is a moment from your games where a better move was there.</p>
+    <h3>Reasons in plain words</h3>
+    <p>From another mate I missed:</p>
+    <blockquote>When the enemy king is out in the open, look at every check before you take material.</blockquote>
+    <h3>A plan for the week</h3>
+    <p>What to work on now, based on what is costing you games.</p>
+    <h3>Answers to your questions</h3>
+    <p>Ask “why do I lose with Black?” and Claude looks at your games to answer.</p>
+  </div>
+</section>
+
+<section class="editions" id="editions">
+  <div class="wrap">
+    <h2>Two ways to get it</h2>
+    <p class="intro">Both are free and open source. You need Claude with code execution turned on, and Claude’s work counts towards your usual plan limits.</p>
+    <div class="two">
+      <article class="lite">
+        <h3>GrandMind Lite</h3>
+        <p>Start here. It’s in Claude’s plugin directory, so you add it with one button.</p>
+        <ul>
+          <li>Finds the mistakes you repeat</li>
+          <li>Makes puzzles from your games</li>
+          <li>Writes your weekly plan</li>
+        </ul>
+        <p>Claude writes the analysis itself each time, so results can vary a little.</p>
+        <a class="btn" href="https://claude.ai/plugins/id/04010361-1326-4962-b117-5ee9c1b809d5%40anthropic-plugin-directory?via=directory">Add to Claude</a>
+      </article>
+      <article>
+        <h3>Full GrandMind</h3>
+        <p>It takes a few more steps to install from GitHub, and gives you the coach page in the video.</p>
+        <ul>
+          <li>Everything in Lite, using tested scripts</li>
+          <li>Ten puzzles a day, and the ones you miss come back</li>
+          <li>Monthly progress and your best games replayed</li>
+        </ul>
+        <p>In Claude Code, run this:</p>
+        <pre tabindex="0"><code>/plugin install grandmind --marketplace arunprabusiva/grandmind</code></pre>
+        <a class="btn line" href="https://github.com/arunprabusiva/grandmind#install">See all install steps</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ask">
+  <h2>What to say first</h2>
+  <div class="prompt">
+    <p id="prompt">Review my last 50 chess.com games and coach me. My username is your_name.</p>
+    <button class="btn" id="copy" type="button">Copy</button>
+  </div>
+  <p>Swap in your own username. For Lichess, say Lichess instead. If Claude can’t reach either site, download your games as a PGN file and attach it.</p>
+
+  <details><summary>How long does it take?</summary><p>The full version took about four minutes for 100 games in our test. Lite can take longer because Claude writes the analysis first. Thousands of games take much longer.</p></details>
+  <details><summary>Where do my games go?</summary><p>They stay in your own Claude workspace. I receive nothing and run no server for the plugin. The <a href="privacy.html">privacy policy</a> has the details.</p></details>
+  <details><summary>Will it help a beginner?</summary><p>I’m rated about 800 and built it for myself. It explains mistakes in plain words. For opening theory or lessons from a strong player, use a course or a human coach as well.</p></details>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Made by Arunprabu Sivapprakasam.</p>
+    <p><a href="https://github.com/arunprabusiva/grandmind">Source code</a> <a href="https://github.com/arunprabusiva/grandmind/issues">Report a problem</a> <a href="privacy.html">Privacy</a></p>
+    <p class="fine">GrandMind is independent. It is not affiliated with chess.com, Lichess, Stockfish or Anthropic. Chess pieces by Colin M.L. Burnett, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

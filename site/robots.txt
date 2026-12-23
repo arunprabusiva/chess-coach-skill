@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://grandmind.sharpzeal.com/sitemap.xml
