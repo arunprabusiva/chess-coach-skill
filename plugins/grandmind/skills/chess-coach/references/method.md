@@ -37,7 +37,7 @@ Don't read anything into a group with fewer than 5 examples.
 
 The quick pass finds the blunders. To explain them, look again at each one, at depth 16, and keep two full lines: the best line from the position before the move, and the punishing line from the position after it. This takes well under a second for each blunder.
 
-Follow each line for 8 half-moves, and longer while captures continue. Compare the material at the end with the material before the player's move, counted from the player's side (pawn 1, knight and bishop 3, rook 5, queen 9). Call the change along the punishing line **lost** and the change along the best line **gained**.
+Follow each line for 8 half-moves, and longer while captures continue. If the engine's line stops before that, search again from where it ended. Compare the material at the end with the material before the player's move, counted from the player's side (pawn 1, knight and bishop 3, rook 5, queen 9). Call the change along the punishing line **lost** and the change along the best line **gained**.
 
 Give each blunder the first reason that fits:
 
@@ -60,11 +60,13 @@ Give each blunder the first reason that fits:
 
 On 40 test games this explained 85 of 88 blunders. If more than about 1 in 6 end up in the last row, check the code before writing anything.
 
-Then group them for the player, in their words: things they **left for the opponent** (3 to 9), things they **didn't take** (1 and 10), **checkmates** they walked into (2), and **endgame slips** (11 and 13, when they come in the endgame). Lead with the largest group, and say what it looks like at the board.
+"Missed winning material" also catches a piece they could have taken back. When the opponent's last move was a capture, say "you didn't take back", not "you missed a win".
+
+Then group them for the player, in their words: things they **left for the opponent** (3 to 9), things they **didn't take** (1 and 10), **checkmates** they walked into (2), and **endgame slips** (11 and 13, when they come in the endgame). Lead with the largest group, unless a smaller weakness is clearly theirs alone when compared with their opponents. Say what it looks like at the board.
 
 ## Choosing lessons
 
-Take a recent example of each of the three most frequent reasons. The position should still have been playable before the mistake, with chances between 35 and 85. Check it again at depth 16 or more, and keep the best line and the punishing line. Explain only what those lines show.
+Take a recent example of each of the four or five most frequent reasons that teach something. Skip "loses material in a few moves" and "position got worse", which have no single lesson. The position should still have been playable before the mistake, with chances between 35 and 85. Check it again at depth 16 or more, and keep the best line and the punishing line. Explain only what those lines show.
 
 ## Choosing puzzles
 
@@ -74,12 +76,14 @@ Score every legal move at depth 12 or more. Keep the position only if few moves 
 - **Win something:** the best move gives 75 or more, and at most 2 moves come within 6 points of it.
 - **Avoid the blunder:** the best move keeps between 25 and 88, and at most 3 moves come within 8 points of it.
 
-Collect at least 8, and up to 20. Prefer recent games, take one puzzle per game while there are enough, and favour the reasons that cost this player the most. If there are still fewer than 8, go further back in their games.
+Collect at least 20, and up to 60. Prefer recent games, take one puzzle per game while there are enough, and favour the reasons that cost this player the most. If there are still too few, take a second one from some games, then go further back. Add "punish the mistake" puzzles from the missed chances as well, not only from blunders.
 
-Drop any position where the move played in the game was less than 20 points worse than the best move: there is no clear lesson in it. Order them from clearest to hardest, checkmates and clean wins of material first.
+Drop any position where the move played in the game was less than 20 points worse than the best move: there is no clear lesson in it. Missed checkmates in 3 or fewer are the exception, because the player should learn to see them even when still winning. Order them from clearest to hardest, checkmates and clean wins of material first.
 
-For each one keep the score of every legal move, so the page can answer any move the player tries.
+For each one keep the score of every legal move, so the page can answer any move the player tries. When the set is final, search every puzzle again at depth 20 or more, and replace any where an accepted move is more than 10 points below the best one.
 
-## Best game
+## Best games and proud moments
 
-Choose a win of 18 or more moves that wasn't decided by an early gift, with the highest accuracy while the player's chances were between 20 and 80. A move worth praising matches the engine's choice when the second-best move was at least 15 points worse.
+For each best game, choose a win of 18 or more moves that wasn't decided by an early gift, with the highest accuracy while the player's chances were between 20 and 80. A move worth praising matches the engine's choice when the second-best move was at least 15 points worse. Pick three to five games that are good for different reasons: the cleanest, the biggest comeback, the best attack, the strongest opponent.
+
+A proud moment is a move the player found that matched the engine's choice when every other move was at least 15 points worse, and that wasn't a simple recapture. Prefer moves that gave up material.

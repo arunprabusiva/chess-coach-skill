@@ -9,9 +9,10 @@ Most game reviews look at one game. GrandMind looks for the pattern across many 
 You get a page of your own, made from your games:
 
 - **Your diagnosis.** The mistake that costs you most, in one sentence, with the number behind it.
-- **Playable puzzles.** Positions where you went wrong. Every move you try gets an answer, not just right or wrong.
+- **Playable puzzles.** At least 20 positions where you went wrong. Every move you try gets an answer, and the ones you miss come back.
 - **Lessons.** Three examples from your games that you step through on a board.
 - **Your week.** What to practise each day, using those puzzles.
+- **Your best games.** Replay them move by move, with your best moves explained.
 - **What you do well.** Your strengths and your best game.
 
 ## How to use it
@@ -22,7 +23,7 @@ Ask Claude something like:
 - "Here is a PGN of my games. What do I keep getting wrong?"
 - "Give me five puzzles from my own mistakes."
 
-By default it studies your 100 most recent games in the time control you play most. That usually takes several minutes. You can ask for more.
+By default it studies your 100 most recent games in the time control you play most. That takes about half an hour, and you can leave it running. For something quicker, ask for your last 30 games.
 
 ## What it runs, fetches and stores
 

@@ -12,7 +12,7 @@ This edition is instructions only, so you write the analysis code yourself. Do n
 ## Ask only for what is missing
 
 - A chess.com or Lichess username, or a PGN file. With a PGN, also ask which player they are if it isn't obvious.
-- Use the 100 most recent games in the time control they play most, unless they ask for something else.
+- Use the 100 most recent games in the time control they play most, counted after skipping the ones Step 1 leaves out, unless they ask for something else. If there are fewer, use what there is and say so.
 
 ## Step 1: Get the games
 
@@ -37,7 +37,9 @@ Then run all games in parallel, saving each game's result as it finishes so an i
 
 This page is what the player came for. A message full of text is not a substitute, so don't stop before it exists and don't ask whether they want it.
 
-Build one interactive page by following `references/coach-page.md`: the diagnosis, lessons they can step through on a board, at least 8 playable puzzles from their own games, and a plan that uses those puzzles. Publish it as an artifact if you can. Otherwise give them a single HTML file.
+Follow `references/coach-page.md` in full: overview, strengths and weaknesses, lessons on real boards, a training plan, practice with at least 20 puzzles that come back until they stick, progress, and their best games to replay. Tell the person before you start that the whole job takes about half an hour for 100 games, and that they can leave it running.
+
+Publish it as an artifact if you can. Otherwise give them a single HTML file. If they want something quick, analyse 30 games and prepare 20 puzzles.
 
 Test it before you hand it over, as that file describes. A puzzle with a wrong answer costs more trust than a missing one.
 
@@ -48,7 +50,7 @@ Keep it to about 120 words, because the page holds the detail:
 1. One sentence with the diagnosis and its number.
 2. One thing they do well, with its number.
 3. One position that shows the problem, in a sentence or two.
-4. What to do first: "Open the page and try puzzle 1."
+4. What to do first: "Open the page and start Today's 10."
 
 Add one line on what it covers: how many games, which dates and which time control.
 
