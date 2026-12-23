@@ -7,6 +7,7 @@ Build it in two parts: a program that writes all the data as JSON and checks it,
 ## The seven sections
 
 **1. Overview.** Dark background, so it reads as the cover.
+- **Whose report it is, first and unmistakable.** At the very top, above the headline: "Chess coach for **NAME**", with the player's username large and bold, exactly as they write it. Directly below, one line with the site, the number of games analysed, the time control and the exact dates, such as "chess.com, 95 rapid games analysed, 21 Nov 2026 to 20 Dec 2026". The number is the games the engine really checked, not the games in the file. Use the same name in the page title and at the left of the sticky menu, so it is still visible after scrolling and when the page is shared.
 - One large headline with their story in two short sentences, such as "You've climbed from 472 to 898. The middlegame is where your games slip away." Say only what the numbers show.
 - Rating line chart across the games covered, with the low, the peak and today marked. Leave it out if the PGN has no ratings.
 - Four numbers: rating now, peak, wins, and blunders per game in the newest third of the games against the oldest third.
@@ -73,4 +74,4 @@ Check the data with python-chess, not by eye:
 - every line and replay can be played from its position
 - every number written in a sentence comes from the results, filled in by code
 
-Then check the page. If a browser is available, open it at 390 and 1200 pixels wide with no errors in the console. Solve a puzzle, play a wrong move, switch sets, show a lesson's reply, replay a best game, and look at screenshots of every section. Fix what is broken, cramped or empty, including buttons that wrap onto a second line on a phone. If none is available, reread the click handling carefully and say that you couldn't test it in a browser.
+Then check the page. If a browser is available, open it at 390 and 1200 pixels wide with no errors in the console. Solve a puzzle, play a wrong move, switch sets, show a lesson's reply, replay a best game, and look at screenshots of every section. The first screen must show the player's name, the number of games and the dates. Fix what is broken, cramped or empty, including buttons that wrap onto a second line on a phone. If none is available, reread the click handling carefully and say that you couldn't test it in a browser.
