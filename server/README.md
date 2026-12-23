@@ -8,7 +8,7 @@
 | `server/setup.sh` | once | Creates the site's own user and folder, certificate and nginx configuration |
 | `deploy-site.yml` | every push to `main` that changes `site/` | GitHub gets short-lived AWS access, Systems Manager installs the commit, and the live site is checked |
 
-**First time:** in AWS CloudShell, with the DNS record already pointing at the server:
+**First time:** in Git Bash (or any shell with the AWS CLI signed in), with the DNS record already pointing at the server:
 
 ```bash
 git clone --depth 1 https://github.com/arunprabusiva/grandmind && bash grandmind/server/first-time.sh
