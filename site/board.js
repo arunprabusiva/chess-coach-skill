@@ -278,7 +278,7 @@ function draw() {
 
   // 2-3: the camera pulls back until this board is one of 1,935.
   const far = ease((t - 2.15) / 0.78), leave = ease((t - 3.08) / 0.4);
-  const cam = wall.draw(far, t > 2.12 && t < 3.55 ? 1 - leave : 0);
+  const cam = wall.draw(far, t > 2.12 && t < 3.55 ? Math.min(clamp((t - 2.12) / 0.16), 1 - leave) : 0);
   const pulled = t > 2.12 && t <= 3;
   board.style.transform = pulled ? `translate(${cam.dx}px,${cam.dy}px) scale(${cam.size / W})` : '';
   board.style.opacity = pulled ? clamp((cam.size - 26) / 30) : 1;
