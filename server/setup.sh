@@ -120,5 +120,13 @@ fi
 rm -f "$backup"
 systemctl reload nginx
 
-curl -fsS -o /dev/null --resolve "$domain:443:127.0.0.1" "https://$domain/" \
-  && echo "done: https://$domain is live"
+# The reload is asynchronous: old workers can answer for a moment.
+for attempt in $(seq 1 15); do
+  if curl -fsS -o /dev/null --resolve "$domain:443:127.0.0.1" "https://$domain/" 2>/dev/null; then
+    echo "done: https://$domain is live"
+    exit 0
+  fi
+  sleep 1
+done
+echo "nginx is configured, but https://$domain did not answer correctly on this server"
+exit 1
