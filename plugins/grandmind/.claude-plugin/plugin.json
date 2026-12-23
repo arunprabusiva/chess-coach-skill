@@ -2,7 +2,7 @@
   "name": "grandmind",
   "displayName": "GrandMind Lite",
   "version": "1.0.0",
-  "description": "A free chess coach built from your own chess.com or Lichess games. Claude checks them with Stockfish, finds the mistakes you repeat, explains them in plain words, and gives you puzzles from your own positions and a weekly training plan.",
+  "description": "A free chess coach built from your own chess.com or Lichess games. Claude checks them with Stockfish and builds your own coach page: the mistakes you repeat, lessons on real boards, puzzles from your positions, a weekly plan and your best games to replay.",
   "author": {
     "name": "Arunprabu Sivapprakasam",
     "url": "https://github.com/arunprabusiva"

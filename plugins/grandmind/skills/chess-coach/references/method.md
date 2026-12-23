@@ -76,11 +76,11 @@ Score every legal move at depth 12 or more. Keep the position only if few moves 
 - **Win something:** the best move gives 75 or more, and at most 2 moves come within 6 points of it.
 - **Avoid the blunder:** the best move keeps between 25 and 88, and at most 3 moves come within 8 points of it.
 
-Collect at least 20, and up to 60. Prefer recent games, take one puzzle per game while there are enough, and favour the reasons that cost this player the most. If there are still too few, take a second one from some games, then go further back. Add "punish the mistake" puzzles from the missed chances as well, not only from blunders.
+Collect at least 20, and up to 60. Prefer recent games, take one puzzle per game while there are enough (missed and allowed checkmates don't count towards that limit), and favour the reasons that cost this player the most. If there are still too few, take a second one from some games, then go further back. Add "punish the mistake" puzzles from the missed chances as well, not only from blunders.
 
 Drop any position where the move played in the game was less than 20 points worse than the best move: there is no clear lesson in it. Missed checkmates in 3 or fewer are the exception, because the player should learn to see them even when still winning. Order them from clearest to hardest, checkmates and clean wins of material first.
 
-For each one keep the score of every legal move, so the page can answer any move the player tries. When the set is final, search every puzzle again at depth 20 or more, and replace any where an accepted move is more than 10 points below the best one.
+For each one keep the score of every legal move, so the page can answer any move the player tries. This is the slowest step: score all the moves at depth 12, and only then look deeper. When the set is final, search each puzzle's accepted moves, the next best move and the move from the game again at depth 20 or more, and replace any where an accepted move is more than 10 points below the best one.
 
 ## Best games and proud moments
 

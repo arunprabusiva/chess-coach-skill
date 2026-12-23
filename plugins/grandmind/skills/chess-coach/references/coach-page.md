@@ -48,10 +48,10 @@ Sets to choose from, each with its count and progress:
 
 How a puzzle behaves:
 
-- The board is shown from the player's side with the last move highlighted. The task is one clear sentence: "You're White. Your opponent just made a mistake. Punish it."
+- The board is shown from the player's side with the last move highlighted. The task is one clear sentence: "You're White. Your opponent just made a mistake. Punish it." Say "punish" only when the best move gives 60% or more. Otherwise the task is to find the move that holds.
 - Tap a piece, then a square. Show where the piece can go. Tapping is required; add dragging for the mouse as well.
 - Right: say so, give the reason, then say what they played in the real game.
-- Wrong: say what the move does ("That drops you from 82% to 30%"), take it back, and let them try again. Don't give away the answer. If it is the move from their game, say "That's what you played."
+- Wrong: say what the move does ("That drops you from 82% to 30%"), take it back, and let them try again. Don't give away the answer. If it is the move from their game, say "That's what you played." A move that isn't accepted but loses less than 10 points is "playable, but there is better", and doesn't count as a miss.
 - Buttons: hint (names the piece to look at), show answer, previous, next.
 - Promotion makes a queen without asking.
 - A missed puzzle is due again tomorrow. A solved one comes back after 2, 4, 8, 16, then 32 days. Keep this and a daily streak in the browser's storage, inside a try/catch, because storage can be blocked.
