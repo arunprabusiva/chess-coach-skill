@@ -12,6 +12,8 @@ Give Claude your chess.com or Lichess username. It runs **Stockfish** over every
 
 > **Why GrandMind?** Your whole history, not one game a day · Puzzles from your own games that come back until you've learned them · Knows which tactics you walk into and which you miss · A coach you can ask, inside the Claude you already use · Free, open source, no extra sign-up. [See how it compares →](#how-it-compares)
 
+**Website:** [grandmind.sharpzeal.com](https://grandmind.sharpzeal.com) · **One-click install:** [GrandMind Lite in Claude's plugin directory](https://claude.ai/plugins/id/04010361-1326-4962-b117-5ee9c1b809d5%40anthropic-plugin-directory?via=directory), a lighter edition without the ready-made coach page
+
 ### ▶ [Try the live demo](https://arunprabusiva.github.io/grandmind/example/coach.html)
 A real coach built from my own games. Nothing to install, and it works on a phone.
 
