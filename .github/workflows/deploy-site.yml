@@ -32,11 +32,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check the website and server script
         run: |
-          for file in index.html privacy.html style.css board.js puzzle.js archivo.woff2 share.png clip.mp4 robots.txt sitemap.xml; do
+          for file in index.html get.html privacy.html style.css board.js copy.js puzzle.js archivo.woff2 share.png clip.mp4 robots.txt sitemap.xml; do
             test -s "site/$file" || { echo "site/$file is missing" >&2; exit 1; }
           done
           test "$(ls site/pieces/*.svg | wc -l)" = 12
-          for script in board puzzle; do
+          for script in board copy puzzle; do
             cp "site/$script.js" "/tmp/$script.mjs"
             node --check "/tmp/$script.mjs"
           done
@@ -122,7 +122,7 @@ jobs:
             echo "The site reports '${live:-nothing}', expected $COMMIT. See Systems Manager > Run Command in AWS." >&2
             exit 1
           fi
-          for path in / /privacy.html /style.css /board.js /puzzle.js /pieces/wq.svg; do
+          for path in / /get.html /privacy.html /style.css /board.js /puzzle.js /pieces/wq.svg; do
             curl -fsS --max-time 15 -o /dev/null "$SITE_URL$path" || { echo "$path did not load" >&2; exit 1; }
           done
           echo "Live: $SITE_URL ($COMMIT)" | tee -a "$GITHUB_STEP_SUMMARY"
