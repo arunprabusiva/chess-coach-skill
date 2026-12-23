@@ -1,6 +1,6 @@
 # Privacy policy: GrandMind Lite
 
-Last updated: 22 December 2026
+Last updated: 23 December 2026
 
 GrandMind Lite is a set of written instructions for Claude. Its author, Arunprabu Sivapprakasam, runs no server for it and receives no data from it.
 
@@ -8,7 +8,7 @@ GrandMind Lite is a set of written instructions for Claude. Its author, Arunprab
 
 **What it sends.** To fetch games, Claude requests them from chess.com or Lichess using the username. If Stockfish or python-chess is missing, Claude downloads it from the usual package sources. Nothing is sent to the author, and there is no tracking or advertising.
 
-**What is stored.** Games and results are saved as working files in your own Claude workspace. The author has no access to them and keeps no copy. You can ask Claude to delete them.
+**What is stored.** Games and results are saved as working files in your own Claude workspace. The coach page is yours too, and it may remember in your browser which puzzles you have solved. The author has no access to them and keeps no copy. You can ask Claude to delete them.
 
 **Other services.** Your use of Claude, chess.com and Lichess is covered by their own privacy policies.
 

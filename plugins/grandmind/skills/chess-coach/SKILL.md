@@ -33,36 +33,40 @@ Write one program that follows `references/method.md`. Before the full run:
 
 Then run all games in parallel, saving each game's result as it finishes so an interrupted run can resume. Run it in the background if it will take more than a couple of minutes.
 
-## Step 4: Report
+## Step 4: Build the coach page
 
-Keep it short enough to read on a phone. Use this order:
+This page is what the player came for. A message full of text is not a substitute, so don't stop before it exists and don't ask whether they want it.
 
-1. **One-sentence diagnosis**, naming the biggest repeated mistake with its number.
-2. **What you do well:** two strengths backed by data, and their best game with one move worth praising.
-3. **What costs you games:** the top three weaknesses, each with a number and what it means at the board.
-4. **Two or three lessons** from real positions: show the board, the move played, the better move, and why.
-5. **Your plan:** three habits, and a 15-minute daily routine for one week.
+Build one interactive page by following `references/coach-page.md`: the diagnosis, lessons they can step through on a board, at least 8 playable puzzles from their own games, and a plan that uses those puzzles. Publish it as an artifact if you can. Otherwise give them a single HTML file.
 
-Then offer puzzles.
+Test it before you hand it over, as that file describes. A puzzle with a wrong answer costs more trust than a missing one.
 
-Rules for every claim:
+## Step 5: Write the message
+
+Keep it to about 120 words, because the page holds the detail:
+
+1. One sentence with the diagnosis and its number.
+2. One thing they do well, with its number.
+3. One position that shows the problem, in a sentence or two.
+4. What to do first: "Open the page and try puzzle 1."
+
+Add one line on what it covers: how many games, which dates and which time control.
+
+## Rules for every claim, on the page and in the message
 
 - State how many games it is based on. With fewer than about 50 games, call patterns early signs, not conclusions.
 - Use only moves, lines and evaluations the engine returned. If you can't see why a move is bad, describe the outcome ("you lose a knight") and don't invent a reason.
+- Never tell the player that most of their blunders have no explanation. Follow "Why each blunder happened" in `references/method.md` until few are left.
+- Never give generic advice where their own games can supply it. "Do some fork puzzles" is a failure. "Puzzles 2, 5 and 7 are forks you missed" is coaching.
+- Compare them with their opponents when it changes the meaning. A weakness that both sides share at their level is less urgent than one that is theirs alone.
 - Be honest about weaknesses and specific with praise. Never mock the player.
 
-## Step 5: Puzzles
-
-Pick positions from the player's own mistakes using the puzzle rules in `references/method.md`.
+## If they would rather solve puzzles in the chat
 
 - Give one at a time. Show the board clearly from their side, say who is to move, and name the opponent's last move.
 - Don't reveal the answer or hint at the tactic until they have tried.
-- Accept any move the engine rates about as good as the best one. When they are wrong, say what their move leads to and let them try again.
-- After they solve it, say what they played in the real game.
-- Bring back the ones they missed at the end of the session, and in later sessions if the working files are still there.
-
-If the person prefers a page, you can make a simple interactive one with the same puzzles.
+- When they are wrong, say what their move leads to and let them try again. After they solve it, say what they played in the real game.
 
 ## Follow-up questions
 
-Answer questions like "why do I lose with Black?" from the saved results, with numbers. When they return with newer games, analyse only the new ones if the earlier files still exist, and compare: what improved, what didn't, and one focus for the week.
+Answer questions like "why do I lose with Black?" from the saved results, with numbers. When they return with newer games, analyse only the new ones if the earlier files still exist, and compare: what improved, what didn't, and one focus for the week. Update their page with new puzzles rather than starting a different one.

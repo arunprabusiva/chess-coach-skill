@@ -6,11 +6,13 @@ Most game reviews look at one game. GrandMind looks for the pattern across many 
 
 ## What you get
 
-- **Your blind spots.** Which mistakes cost you most: pieces left undefended, forks, pins, missed checkmates, and the phase of the game where they happen. Every claim comes with a number.
-- **Lessons.** A few real examples from your games, explained from the engine's own lines.
-- **Puzzles.** Positions where you went wrong, to solve in the chat.
-- **A weekly plan.** Three habits and a short daily routine built on your biggest weaknesses.
-- **Praise.** Your best game and what you did well in it.
+You get a page of your own, made from your games:
+
+- **Your diagnosis.** The mistake that costs you most, in one sentence, with the number behind it.
+- **Playable puzzles.** Positions where you went wrong. Every move you try gets an answer, not just right or wrong.
+- **Lessons.** Three examples from your games that you step through on a board.
+- **Your week.** What to practise each day, using those puzzles.
+- **What you do well.** Your strengths and your best game.
 
 ## How to use it
 
@@ -38,7 +40,7 @@ The author receives no data. Read the full [Privacy policy](https://github.com/a
 
 ## Lite and full
 
-This is the light edition. The full GrandMind is a separate open-source version with tested scripts and a ready-made coach page with daily spaced-repetition puzzles and progress tracking. It is at https://github.com/arunprabusiva/grandmind. The Lite edition does not download or run it.
+This is the light edition. The full GrandMind is a separate open-source version with tested scripts and a larger coach page: up to 120 puzzles with daily spaced repetition, and progress tracked month by month. It is at https://github.com/arunprabusiva/grandmind. The Lite edition does not download or run it.
 
 GrandMind is an independent project. It is not affiliated with chess.com, Lichess, Stockfish or Anthropic.
 
