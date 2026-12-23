@@ -1,0 +1,83 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  GrandMind website - keyless deploys from GitHub Actions to the shared web
+  server. The role can start one Systems Manager document and nothing else, and
+  that document can only replace the website's static files.
+
+# Needs the GitHub OIDC provider that the classroom-deploy stack created in this
+# account (an account can have only one), and server/setup.sh run on the server.
+
+Parameters:
+  # GitHub's OIDC subject for this repository uses immutable numeric IDs, so a
+  # different repository with the same name cannot deploy.
+  RepositorySubject:
+    Type: String
+    Default: repo:arunprabusiva@13036275/grandmind@1505706534:ref:refs/heads/main
+
+Resources:
+  DeployDocument:
+    Type: AWS::SSM::Document
+    Properties:
+      Name: grandmind-site-deploy
+      DocumentType: Command
+      DocumentFormat: YAML
+      UpdateMethod: NewVersion
+      Content:
+        schemaVersion: "2.2"
+        description: Install one commit of the GrandMind website as its own unprivileged user.
+        parameters:
+          commit:
+            type: String
+            description: Full commit from the repository's main branch
+            allowedPattern: "^[0-9a-f]{40}$"
+        mainSteps:
+          - action: aws:runShellScript
+            name: deploy
+            inputs:
+              timeoutSeconds: "300"
+              runCommand:
+                - runuser -u grandmind-site -- /usr/local/sbin/grandmind-site-update "{{ commit }}"
+      Tags:
+        - { Key: Project, Value: grandmind }
+
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: grandmind-github-deploy
+      Description: Assumed by GitHub Actions on grandmind's main branch to deploy its website
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: !Ref RepositorySubject
+      Policies:
+        - PolicyName: DeployGrandMindSite
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: RunTheDeployDocumentOnly
+                Effect: Allow
+                Action: ssm:SendCommand
+                Resource: !Sub arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:document/${DeployDocument}
+              - Sid: OnTheWebServerOnly
+                Effect: Allow
+                Action: ssm:SendCommand
+                Resource: !Sub arn:${AWS::Partition}:ec2:${AWS::Region}:${AWS::AccountId}:instance/*
+                Condition:
+                  StringEquals:
+                    ssm:resourceTag/Project: aws-classroom
+                    ssm:resourceTag/Env: prod
+      Tags:
+        - { Key: Project, Value: grandmind }
+
+Outputs:
+  DeployRoleArn:
+    Description: Save this as the repository secret AWS_DEPLOY_ROLE_ARN
+    Value: !GetAtt DeployRole.Arn

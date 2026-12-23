@@ -1,0 +1,128 @@
+name: Deploy website
+
+# Puts site/ on https://grandmind.sharpzeal.com without SSH or stored AWS keys:
+# GitHub's OIDC token assumes a role that only this repository's main branch can
+# use, and Systems Manager installs the commit on the server. See server/README.md.
+#
+# To roll back: Actions > Deploy website > Run workflow, with an earlier commit.
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/deploy-site.yml"]
+  pull_request:
+    paths: ["site/**", "server/**", ".github/workflows/deploy-site.yml"]
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "Commit on main to install (leave empty for the latest)"
+        required: false
+
+permissions:
+  contents: read
+
+env:
+  AWS_REGION: ap-south-2
+  SITE_URL: https://grandmind.sharpzeal.com
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the website and server script
+        run: |
+          for file in index.html privacy.html style.css board.js puzzle.js archivo.woff2 share.png clip.mp4 robots.txt sitemap.xml; do
+            test -s "site/$file" || { echo "site/$file is missing" >&2; exit 1; }
+          done
+          test "$(ls site/pieces/*.svg | wc -l)" = 12
+          for script in board puzzle; do
+            cp "site/$script.js" "/tmp/$script.mjs"
+            node --check "/tmp/$script.mjs"
+          done
+          # Every local file the pages use exists.
+          python3 - <<'PY'
+          import pathlib, re, sys
+          site = pathlib.Path("site")
+          missing = [(p.name, ref) for p in site.glob("*.html")
+                     for ref in re.findall(r'(?:src|href|poster)="([^"#:?]+)"', p.read_text(encoding="utf-8"))
+                     if not (site / ref).exists()]
+          sys.exit(f"missing files: {missing}" if missing else 0)
+          PY
+          bash -n server/setup.sh
+
+  deploy:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    concurrency:
+      group: deploy-site
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Choose the commit
+        id: release
+        env:
+          REQUESTED: ${{ inputs.commit }}
+          ROLE: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+        run: |
+          if [[ -z "$ROLE" ]]; then
+            echo "::warning::Not deployed: the AWS_DEPLOY_ROLE_ARN secret isn't set yet. See server/README.md."
+            exit 0
+          fi
+          commit="$GITHUB_SHA"
+          if [[ -n "$REQUESTED" ]]; then
+            [[ "$REQUESTED" =~ ^[0-9a-fA-F]{7,40}$ ]] || { echo "Give a commit: 7 to 40 hexadecimal characters." >&2; exit 1; }
+            commit=$(git rev-parse --verify --quiet "${REQUESTED}^{commit}") || { echo "No such commit." >&2; exit 1; }
+            git merge-base --is-ancestor "$commit" origin/main || { echo "That commit is not on main." >&2; exit 1; }
+          fi
+          git cat-file -e "$commit:site/index.html" || { echo "That commit has no website." >&2; exit 1; }
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+
+      - name: Get AWS credentials (OIDC, no stored keys)
+        if: steps.release.outputs.commit
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          role-session-name: grandmind-site-${{ github.run_id }}
+          aws-region: ${{ env.AWS_REGION }}
+          mask-aws-account-id: true
+
+      - name: Deploy through Systems Manager
+        if: steps.release.outputs.commit
+        env:
+          COMMIT: ${{ steps.release.outputs.commit }}
+        run: |
+          aws ssm send-command \
+            --document-name grandmind-site-deploy \
+            --targets "Key=tag:Project,Values=aws-classroom" "Key=tag:Env,Values=prod" \
+            --parameters "commit=$COMMIT" \
+            --comment "GrandMind website ${COMMIT::12}" \
+            --query Command.CommandId --output text
+
+      # From outside, like a visitor. The role can't read command output, so
+      # this is also how the workflow learns that the install worked.
+      - name: Check the live site
+        if: steps.release.outputs.commit
+        env:
+          COMMIT: ${{ steps.release.outputs.commit }}
+        run: |
+          for attempt in $(seq 1 36); do
+            live=$(curl -fsS --max-time 10 "$SITE_URL/release.txt" 2>/dev/null || true)
+            [[ "$live" == "$COMMIT" ]] && break
+            sleep 5
+          done
+          if [[ "$live" != "$COMMIT" ]]; then
+            echo "The site reports '${live:-nothing}', expected $COMMIT. See Systems Manager > Run Command in AWS." >&2
+            exit 1
+          fi
+          for path in / /privacy.html /style.css /board.js /puzzle.js /pieces/wq.svg; do
+            curl -fsS --max-time 15 -o /dev/null "$SITE_URL$path" || { echo "$path did not load" >&2; exit 1; }
+          done
+          echo "Live: $SITE_URL ($COMMIT)" | tee -a "$GITHUB_STEP_SUMMARY"

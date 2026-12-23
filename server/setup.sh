@@ -1,14 +1,13 @@
 #!/bin/bash
-# Puts the GrandMind website (site/ in this repository) on a server that already
-# runs nginx and certbot, as its own HTTPS site beside whatever is there.
+# Prepares a server that already runs nginx and certbot to serve the GrandMind
+# website as its own HTTPS site beside whatever is there. Run it once, as root:
 #
-#   sudo bash setup.sh              # needs the DNS record to exist first
+#   sudo bash setup.sh <commit>     # needs the DNS record to exist first
 #   sudo bash setup.sh --remove     # takes the site off again
 #
 # It adds its own files only and never edits another site's configuration. If
 # nginx rejects the result, the previous GrandMind configuration is put back.
-# Safe to run again. After setup, the server looks for a new version of site/
-# on the main branch every hour.
+# Safe to run again. Later versions arrive through GitHub Actions; see README.md.
 set -euo pipefail
 
 domain=grandmind.sharpzeal.com
@@ -16,58 +15,60 @@ home=/var/www/grandmind
 acme_root=/var/www/acme        # already served by the site on port 80
 conf=/etc/nginx/conf.d/grandmind.conf
 updater=/usr/local/sbin/grandmind-site-update
-unit=/etc/systemd/system/grandmind-site
 
 [[ $EUID -eq 0 ]] || { echo "run this as root (sudo)"; exit 1; }
 
 if [[ "${1:-}" == --remove ]]; then
-  systemctl disable --now grandmind-site.timer 2>/dev/null || true
-  rm -f "$conf" "$updater" "$unit.service" "$unit.timer"
-  systemctl daemon-reload
+  rm -f "$conf" "$updater"
   nginx -t -q && systemctl reload nginx
   echo "removed; the files in $home and the certificate are still there"
   exit 0
 fi
 
+commit="${1:-}"
+[[ "$commit" =~ ^[0-9a-f]{40}$ ]] || { echo "usage: setup.sh <full commit> | --remove"; exit 2; }
 for tool in nginx certbot curl tar; do
   command -v "$tool" >/dev/null || { echo "$tool is not installed"; exit 1; }
 done
 nginx -t -q || { echo "nginx is already misconfigured; fix that first"; exit 1; }
 
-echo "1/4 fetching the website"
+echo "1/3 fetching the website"
 id grandmind-site >/dev/null 2>&1 || useradd --system --home-dir "$home" --shell /sbin/nologin grandmind-site
 install -d -m 755 -o grandmind-site -g grandmind-site "$home" "$home/releases"
 cat > "$updater" <<'SCRIPT'
 #!/bin/bash
-# Written by GrandMind's server/setup.sh. Runs as the grandmind-site user.
+# Installs one commit of the website. Written by GrandMind's server/setup.sh;
+# runs as the grandmind-site user, which can write only to its own folder.
 set -euo pipefail
 umask 022
+commit="${1:-}"
+[[ "$commit" =~ ^[0-9a-f]{40}$ ]] || { echo "not a full commit"; exit 2; }
 home=/var/www/grandmind
-source=https://codeload.github.com/arunprabusiva/grandmind/tar.gz/refs/heads/main
+cd "$home"   # the caller's folder may not be readable by this user
+exec 9> "$home/.lock"; flock -w 120 9
 work=$(mktemp -d "$home/.work.XXXXXX")
 trap 'rm -rf "$work"' EXIT
-known=(); [[ -s "$home/etag" && -e "$home/current" ]] && known=(--etag-compare "$home/etag")
-curl -fsSL --retry 3 --max-time 120 --max-filesize 100000000 "${known[@]}" \
-  --etag-save "$work/etag" -o "$work/site.tar.gz" "$source"
-[[ -s "$work/site.tar.gz" ]] || { echo "no change"; exit 0; }
+curl -fsSL --retry 3 --max-time 120 --max-filesize 100000000 -o "$work/site.tar.gz" \
+  "https://codeload.github.com/arunprabusiva/grandmind/tar.gz/$commit"
 tar -xzf "$work/site.tar.gz" -C "$work" --strip-components=1 --no-same-owner --wildcards '*/site/*'
 # Plain files only: a link could point outside the website's folder.
 find "$work/site" -type l -delete
 for page in index.html style.css board.js puzzle.js; do
   [[ -s "$work/site/$page" ]] || { echo "$page is missing; keeping the current version"; exit 1; }
 done
-release="$home/releases/$(date -u +%Y%m%dT%H%M%SZ)"
+echo "$commit" > "$work/site/release.txt"
+release="$home/releases/$(date -u +%Y%m%dT%H%M%SZ)-${commit:0:12}"
+rm -rf "$release"
 mv "$work/site" "$release"
 chmod -R u=rwX,go=rX "$release"
 ln -sfn "$release" "$home/next" && mv -Tf "$home/next" "$home/current"
-[[ -s "$work/etag" ]] && mv -f "$work/etag" "$home/etag"
-ls -1dt "$home"/releases/*/ | tail -n +4 | xargs -r rm -rf
-echo "now serving $(basename "$release")"
+ls -1d "$home"/releases/*/ | sort -r | tail -n +6 | xargs -r rm -rf
+echo "now serving $commit"
 SCRIPT
 chmod 755 "$updater"
-runuser -u grandmind-site -- "$updater"
+runuser -u grandmind-site -- "$updater" "$commit"
 
-echo "2/4 HTTPS certificate"
+echo "2/3 HTTPS certificate"
 install -d -m 755 "$acme_root"
 if [[ ! -s "/etc/letsencrypt/live/$domain/fullchain.pem" ]]; then
   certbot certonly --webroot -w "$acme_root" -d "$domain" --non-interactive --agree-tos \
@@ -82,7 +83,7 @@ if [[ ! -e "$hook" ]]; then
 fi
 systemctl enable --now certbot-renew.timer >/dev/null 2>&1 || echo "WARNING: certbot-renew.timer not found"
 
-echo "3/4 nginx"
+echo "3/3 nginx"
 backup=""; if [[ -f "$conf" ]]; then backup=$(mktemp); cp -a "$conf" "$backup"; fi
 cat > "$conf" <<NGINX
 # Written by GrandMind's server/setup.sh.
@@ -118,38 +119,6 @@ if ! nginx -t -q; then
 fi
 rm -f "$backup"
 systemctl reload nginx
-
-echo "4/4 hourly updates"
-cat > "$unit.service" <<UNIT
-[Unit]
-Description=Fetch the GrandMind website if it changed
-After=network-online.target
-Wants=network-online.target
-
-[Service]
-Type=oneshot
-User=grandmind-site
-ExecStart=$updater
-NoNewPrivileges=yes
-ProtectSystem=strict
-ReadWritePaths=$home
-ProtectHome=yes
-PrivateTmp=yes
-UNIT
-cat > "$unit.timer" <<'UNIT'
-[Unit]
-Description=Check for a new GrandMind website every hour
-
-[Timer]
-OnBootSec=5min
-OnUnitActiveSec=1h
-RandomizedDelaySec=5min
-
-[Install]
-WantedBy=timers.target
-UNIT
-systemctl daemon-reload
-systemctl enable --now grandmind-site.timer >/dev/null
 
 curl -fsS -o /dev/null --resolve "$domain:443:127.0.0.1" "https://$domain/" \
   && echo "done: https://$domain is live"
